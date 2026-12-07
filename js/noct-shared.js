@@ -33,16 +33,6 @@ function closeAuthModal() {
     if (modal) modal.classList.remove('active');
 }
 
-function simulateLogin(provider) {
-    const username = prompt("Entrez votre pseudo pour la simulation " + provider + " :");
-    if (username && username.trim() !== "") {
-        const userObj = { name: username.trim(), avatar: "img/avatar_default.svg", provider: provider };
-        localStorage.setItem('noct_user', JSON.stringify(userObj));
-        closeAuthModal();
-        updateAllVisuals();
-    }
-}
-
 function handleLogout() {
     localStorage.removeItem('noct_user');
     checkLoginStatus();
