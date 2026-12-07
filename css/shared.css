@@ -1,0 +1,102 @@
+/* STYLES COMMUNS À TOUTES LES PAGES NOCT (polices, thème, modale de connexion) */
+
+@font-face { font-family: 'AvantGardeBold'; src: url('../fonts/ITC Avant Garde Gothic LT Bold.otf'); }
+@font-face { font-family: 'LouisGeorgeCafeLight'; src: url('../fonts/Louis George Cafe Light.ttf'); }
+@font-face { font-family: 'LouisGeorgeCafe'; src: url('../fonts/Louis George Cafe.ttf'); }
+@font-face { font-family: 'LouisGeorgeCafeLightItalic'; src: url('../fonts/Louis George Cafe Light Italic.ttf'); }
+
+:root {
+    --bg-solid: #FFFFFF;
+    --bg-lightbox: rgba(255, 255, 255, 0.92);
+    --text-color: #000000;
+    --accent-grey: rgba(65, 65, 65, 0.2);
+    --meta-grey: #757575;
+    --panel-bg: #F5F5F5;
+    --panel-border: rgba(0, 0, 0, 0.1);
+    --nav-bg: rgba(255, 255, 255, 0.5);
+    --search-overlay-bg: rgba(255, 255, 255, 0.95);
+    --modal-bg: rgba(255, 255, 255, 0.85);
+}
+
+body.dark-mode {
+    --bg-solid: #000000;
+    --bg-lightbox: rgba(0, 0, 0, 0.92);
+    --text-color: #FFFFFF;
+    --accent-grey: rgba(200, 200, 200, 0.3);
+    --meta-grey: #aaaaaa;
+    --panel-bg: #0d0d0d;
+    --panel-border: rgba(255, 255, 255, 0.1);
+    --nav-bg: rgba(0, 0, 0, 0.5);
+    --search-overlay-bg: rgba(0, 0, 0, 0.95);
+    --modal-bg: rgba(15, 15, 15, 0.85);
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-solid);
+    color: var(--text-color);
+    font-family: 'LouisGeorgeCafeLight', sans-serif;
+    scroll-behavior: smooth;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
+    max-width: 100%;
+}
+
+/* --- AVATARS --- */
+.avatar-header { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; border: 1px solid var(--text-color); }
+.user-avatar-header { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; border: 1px solid var(--text-color); }
+
+/* --- FENÊTRE DE CONNEXION MODALE (identique sur toutes les pages) --- */
+#auth-modal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100vh;
+    background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px); z-index: 4000;
+    display: none; justify-content: center; align-items: center;
+    opacity: 0; transition: opacity 0.3s ease;
+}
+#auth-modal.active { display: flex; opacity: 1; }
+
+.modal-box {
+    background: var(--modal-bg);
+    border: 1px solid var(--accent-grey);
+    padding: 40px; width: 320px; border-radius: 15px; text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3); transform: scale(0.9);
+    transition: transform 0.3s ease; position: relative;
+}
+#auth-modal.active .modal-box { transform: scale(1); }
+
+.modal-close {
+    position: absolute;
+    top: 15px; right: 20px; font-size: 1.5rem;
+    cursor: pointer; color: var(--text-color); opacity: 0.6; transition: 0.2s;
+}
+.modal-close:hover { opacity: 1; }
+
+.modal-title {
+    font-family: 'AvantGardeBold', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 2px; margin-bottom: 30px; text-transform: uppercase;
+}
+
+.auth-providers-list { display: flex; flex-direction: column; gap: 12px; }
+
+.provider-btn {
+    display: flex;
+    align-items: center; justify-content: center; gap: 15px;
+    padding: 12px; background: transparent; border: 1px solid var(--accent-grey);
+    border-radius: 8px; color: var(--text-color); cursor: pointer;
+    font-family: 'LouisGeorgeCafe', sans-serif; font-size: 0.9rem;
+    transition: 0.2s ease; text-transform: uppercase; letter-spacing: 1px;
+}
+.provider-btn:hover { background: var(--text-color); color: var(--bg-solid); border-color: var(--text-color); }
+.provider-icon { width: 18px; height: 18px; object-fit: contain; }
+
+.google-signin-wrapper { display: flex; justify-content: center; min-height: 40px; align-items: center; }
+
+/* --- MOBILE (téléphones) --- */
+@media (max-width: 600px) {
+    .modal-box { width: calc(100vw - 40px); max-width: 320px; padding: 30px 20px; box-sizing: border-box; }
+    .google-signin-wrapper { width: 100%; overflow: hidden; }
+}

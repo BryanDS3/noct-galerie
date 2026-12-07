@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NOCT GALERIE</title>
+    <link rel="stylesheet" href="css/shared.css">
+    <style>
+        /* DIAPORAMA AVEC MASQUE DEGRADÉ */
+        #slideshow-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100vh;
+            z-index: 1; overflow: hidden; pointer-events: none;
+            mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+        }
+
+        .slide {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-size: cover; background-position: center;
+            filter: blur(5px); transform: scale(1.1);
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        .slide.active { opacity: 0.85; }
+
+        .ui-wrapper { position: relative; z-index: 10; height: 100vh; display: flex; flex-direction: column; }
+
+        header { display: flex; justify-content: space-between; padding: 30px 50px; }
+        .header-right-group { display: flex; gap: 40px; }
+
+        .header-item {
+            cursor: pointer;
+            text-transform: uppercase; letter-spacing: 2px; 
+            font-size: 0.75rem; 
+            display: flex; align-items: center; gap: 10px; color: inherit; 
+            position: relative; padding-bottom: 30px; margin-bottom: -30px;
+        }
+
+        .icon-header { width: 24px !important; height: auto; pointer-events: none; } 
+        
+        .dropdown {
+            display: none;
+            position: absolute; top: 35px; right: 0;
+            background: var(--bg-solid); border: 1px solid var(--accent-grey);
+            padding: 10px 0; list-style: none; min-width: 180px;
+            z-index: 1000;
+        }
+        .header-item:hover .dropdown { display: block; }
+        .dropdown li { padding: 10px 20px; font-size: 0.85rem; cursor: pointer; transition: 0.2s; text-transform: none; letter-spacing: 0; }
+        .dropdown li:hover { background: var(--accent-grey); }
+
+        .content {
+            flex: 1;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            margin-top: -340px;
+        }
+
+        #main-logo { width: 260px; margin-bottom: 15px; } 
+        
+        .tagline { 
+            font-family: 'AvantGardeBold', sans-serif;
+            font-size: 2.2rem; letter-spacing: 6px; margin-bottom: 40px; 
+        }
+
+        .search-wrapper { position: relative; display: flex; align-items: center; margin-bottom: 60px; }
+        #search-icon { position: absolute; left: 22px; width: 26px; z-index: 5; }
+
+        .search-bar {
+            background: rgba(128, 128, 128, 0.1);
+            border: 1px solid var(--accent-grey); border-radius: 35px;
+            padding: 16px 20px 16px 65px; width: 440px; color: var(--text-color); outline: none;
+            font-size: 1.1rem;
+            font-family: 'LouisGeorgeCafe', sans-serif; cursor: pointer;
+        }
+
+        .nav-group { display: flex; gap: 50px; }
+        .nav-link {
+            color: var(--text-color);
+            text-decoration: none; font-size: 1.3rem; font-weight: bold; letter-spacing: 2px;
+            text-transform: uppercase; padding: 12px 30px; border: 1px solid var(--accent-grey);
+            border-radius: 5px;
+            background: var(--nav-bg); transition: 0.3s;
+        }
+        .nav-link:hover { transform: scale(1.05); border-color: var(--text-color); }
+        .nav-link.disabled { opacity: 0.35; cursor: default; pointer-events: none; }
+
+        .scroll-invite {
+            position: absolute;
+            bottom: 30px; width: 100%; text-align: center;
+            letter-spacing: 3px; font-family: 'LouisGeorgeCafe', sans-serif;
+            cursor: pointer; z-index: 20;
+        }
+        .arrow { display: block; margin-top: 5px; font-size: 20px; animation: bounce 2s infinite; }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% {transform: translateY(0);} 40% {transform: translateY(-10px);} 60% {transform: translateY(-5px);} }
+
+        /* MOSAÏQUE FORMAT INITIAL */
+        .gallery-section {
+            position: relative;
+            z-index: 10; padding: 100px 50px 0 50px;
+            background: var(--bg-solid); min-height: 100vh;
+            display: flex; flex-direction: column;
+        }
+        .mosaic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px; max-width: 1400px; margin: 60px auto;
+            align-items: start; flex: 1;
+        }
+        .mosaic-container {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .mosaic-item {
+            width: 100%;
+            height: auto; display: block;
+            border-radius: 8px; cursor: pointer; 
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        .mosaic-item:hover { transform: translateY(-5px); }
+        .mosaic-label {
+            font-size: 0.8rem;
+            color: var(--meta-grey);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: 'LouisGeorgeCafe', sans-serif;
+            margin-top: 2px;
+        }
+
+        /* FOOTER */
+        footer {
+            border-top: 1px solid var(--accent-grey);
+            padding: 40px 0;
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 0.8rem; color: var(--meta-grey); text-transform: uppercase; letter-spacing: 1px;
+            max-width: 1400px;
+            width: 100%; margin: 80px auto 0 auto;
+        }
+        .footer-links { display: flex; gap: 30px; }
+        .footer-links a { color: inherit; text-decoration: none; transition: color 0.2s; }
+        .footer-links a:hover { color: var(--text-color); }
+
+        /* LIGHTBOX AVEC SÉCURISATION DU ZOOM */
+        #lightbox {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95); z-index: 2000; display: none;
+            align-items: center; justify-content: center; overflow: hidden;
+            user-select: none;
+        }
+        
+        .lightbox-wrapper {
+            position: relative;
+            width: 100%; height: 100%;
+            max-width: 85%; max-height: 85%;
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden;
+        }
+
+        #lightbox-img { 
+            max-width: 100%;
+            max-height: 100%; width: auto; height: auto;
+            object-fit: contain !important;
+            transition: transform 0.2s ease-out; 
+            cursor: zoom-in; display: block;
+            transform-origin: center center;
+        }
+        
+        .close-btn { position: absolute; top: 30px; right: 40px; color: white; font-size: 50px; cursor: pointer; z-index: 2100; }
+        
+        .lb-arrow {
+            position: absolute;
+            top: 50%; transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.6); font-size: 60px; font-weight: bold;
+            cursor: pointer; transition: 0.2s; z-index: 2100;
+            padding: 0 20px;
+        }
+        .lb-arrow:hover { color: #ffffff; scale: 1.1; }
+        .lb-prev { left: 20px; }
+        .lb-next { right: 20px; }
+
+        /* SEARCH OVERLAY */
+        #search-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100vh;
+            background: var(--search-overlay-bg); backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px); z-index: 3000;
+            display: none; flex-direction: column;
+            align-items: center;
+            padding-top: 80px; box-sizing: border-box; opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        #search-overlay.active { display: flex; opacity: 1; }
+
+        .overlay-close {
+            position: absolute;
+            top: 30px; right: 50px; font-size: 2.5rem;
+            cursor: pointer; color: var(--text-color); transition: 0.2s; z-index: 3100;
+        }
+        .overlay-close:hover { transform: scale(1.1); }
+
+        .search-overlay-content-wrapper { width: 100%; max-width: 1000px; display: flex; flex-direction: column; align-items: center; box-sizing: border-box; height: calc(100vh - 120px); }
+        .search-container-overlay { width: 100%; max-width: 650px; display: flex; flex-direction: column; align-items: center; padding: 0 20px; box-sizing: border-box; flex-shrink: 0; }
+        .search-input-wrapper-overlay { position: relative; width: 100%; display: flex; align-items: center; margin-bottom: 25px; }
+        #overlay-search-icon { position: absolute; left: 22px; width: 24px; }
+
+        .search-bar-overlay {
+            background: rgba(128, 128, 128, 0.08);
+            border: 1px solid var(--accent-grey); border-radius: 35px;
+            padding: 18px 20px 18px 65px; width: 100%; color: var(--text-color); outline: none;
+            font-size: 1.2rem;
+            font-family: 'LouisGeorgeCafe', sans-serif; box-sizing: border-box;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05); transition: border-color 0.2s;
+        }
+        .search-bar-overlay:focus { border-color: var(--text-color); }
+
+        .search-filters { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; justify-content: center; width: 100%; }
+        
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--accent-grey); color: var(--text-color);
+            padding: 8px 18px; border-radius: 20px; cursor: pointer; font-size: 0.85rem;
+            font-family: 'LouisGeorgeCafe', sans-serif; text-transform: uppercase; letter-spacing: 1px;
+            transition: 0.2s ease; position: relative;
+        }
+        .filter-btn:hover, .filter-btn.active { background: var(--text-color); color: var(--bg-solid); border-color: var(--text-color); }
+
+        .genres-dropdown {
+            display: none;
+            gap: 8px; flex-wrap: wrap; justify-content: center;
+            margin-bottom: 30px; padding: 10px; background: rgba(128, 128, 128, 0.05);
+            border-radius: 15px; width: 100%; box-sizing: border-box;
+        }
+        .genres-dropdown.active { display: flex; }
+        
+        .genre-sub-btn {
+            background: rgba(128, 128, 128, 0.1);
+            border: none; color: var(--text-color);
+            padding: 6px 14px; border-radius: 15px; cursor: pointer; font-size: 0.8rem;
+            font-family: 'LouisGeorgeCafeLight', sans-serif; transition: 0.2s;
+        }
+        .genre-sub-btn:hover, .genre-sub-btn.active { background: var(--accent-grey); font-weight: bold; }
+
+        .search-view-container { width: 100%; flex: 1; overflow-y: auto; padding: 20px; box-sizing: border-box; }
+        .search-section-title {
+            font-size: 0.85rem;
+            letter-spacing: 2px; text-transform: uppercase;
+            color: var(--meta-grey); margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center;
+        }
+        .clear-history-btn { background: none; border: none; color: var(--meta-grey); cursor: pointer; font-size: 0.75rem; text-decoration: underline; }
+        .clear-history-btn:hover { color: var(--text-color); }
+
+        .history-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 30px; }
+        .history-item {
+            display: flex;
+            align-items: center; justify-content: space-between;
+            padding: 12px 20px; background: rgba(128,128,128,0.04); border-radius: 25px;
+            cursor: pointer; transition: 0.2s;
+        }
+        .history-item:hover { background: rgba(128,128,128,0.1); }
+        .history-text { display: flex; align-items: center; gap: 15px; font-family: 'LouisGeorgeCafe', sans-serif; }
+        .remove-history-item { background: none; border: none; color: var(--meta-grey); font-size: 1.2rem; cursor: pointer; padding: 0 5px; }
+        .remove-history-item:hover { color: var(--text-color); }
+
+        .results-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 25px; display: none; width: 100%; }
+        .results-grid.active { display: grid; }
+
+        .result-card {
+            background: rgba(128, 128, 128, 0.03);
+            border: 1px solid var(--accent-grey);
+            border-radius: 12px; overflow: hidden; cursor: pointer; transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none; color: inherit;
+        }
+        .result-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        
+        .result-img-wrapper { width: 100%; height: 200px; overflow: hidden; background: rgba(0,0,0,0.05); position: relative; }
+        .result-img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .result-info { padding: 12px; }
+        .result-title { font-family: 'LouisGeorgeCafe', sans-serif; font-size: 1rem; font-weight: bold; margin: 0 0 5px 0; }
+        .result-meta { font-size: 0.75rem; color: var(--meta-grey); margin: 0; text-transform: uppercase; letter-spacing: 0.5px; }
+
+        .no-results { text-align: center; color: var(--meta-grey); padding: 40px; font-family: 'LouisGeorgeCafe', sans-serif; display: none; }
+
+        /* --- MOBILE (téléphones) --- */
+        @media (max-width: 600px) {
+            header { padding: 15px 20px; }
+            .header-item { font-size: 0.65rem; gap: 6px; }
+            .header-right-group { gap: 16px; }
+            .icon-header { width: 18px !important; }
+
+            .content { margin-top: -40px; padding: 0 20px; box-sizing: border-box; }
+            #main-logo { width: 160px; }
+            .tagline { font-size: 1.4rem; letter-spacing: 3px; margin-bottom: 25px; text-align: center; }
+
+            .search-wrapper { width: 100%; margin-bottom: 35px; }
+            .search-bar { width: 100%; box-sizing: border-box; font-size: 1rem; padding: 14px 16px 14px 55px; }
+            #search-icon { width: 20px; left: 18px; }
+
+            .nav-group { flex-direction: column; gap: 14px; width: 100%; }
+            .nav-link { font-size: 1rem; padding: 12px 20px; text-align: center; }
+
+            .gallery-section { padding: 70px 20px 0 20px; }
+            .mosaic-grid { grid-template-columns: 1fr; gap: 20px; margin: 30px auto; }
+
+            footer { flex-direction: column; gap: 15px; text-align: center; padding: 30px 20px; margin-top: 50px; }
+            .footer-links { gap: 20px; }
+
+            .lightbox-wrapper { max-width: 92%; max-height: 80%; }
+            .lb-arrow { font-size: 36px; padding: 0 8px; }
+            .lb-prev { left: 5px; }
+            .lb-next { right: 5px; }
+            .close-btn { top: 15px; right: 20px; font-size: 36px; }
+
+            #search-overlay { padding-top: 50px; }
+            .overlay-close { top: 15px; right: 20px; font-size: 2rem; }
+            .search-container-overlay { padding: 0 15px; }
+            .results-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body id="main-body" class="dark-mode">
+
+    <div id="slideshow-container">
+        <div id="slide1" class="slide active"></div>
+        <div id="slide2" class="slide"></div>
+    </div>
+
+    <div class="ui-wrapper">
+        <header>
+            <div class="header-item" onclick="toggleTheme()">
+                <span data-key="theme">THEME</span> 
+                <img src="img/theme_black.png" id="theme-icon" class="icon-header">
+            </div>
+            <div class="header-right-group">
+                <div class="header-item">
+                    <span data-key="langue">LANGUE</span> 
+                    <img src="img/languages_black.png" id="lang-icon" class="icon-header">
+                    <ul class="dropdown">
+                        <li onclick="changeLanguage('en')">English</li>
+                        <li onclick="changeLanguage('zh')">中文</li>
+                        <li onclick="changeLanguage('fr')">Français</li>
+                        <li onclick="changeLanguage('ru')">Русский</li>
+                        <li onclick="changeLanguage('ar')">العربية</li>
+                        <li onclick="changeLanguage('ja')">日本語</li>
+                        <li onclick="changeLanguage('pt')">Português</li>
+                        <li onclick="changeLanguage('de')">Deutsch</li>
+                        <li onclick="changeLanguage('es')">Español</li>
+                        <li onclick="changeLanguage('ko')">한국어</li>
+                        <li onclick="changeLanguage('th')">ไทย</li>
+                        <li onclick="changeLanguage('vi')">Tiếng Việt</li>
+                    </ul>
+                </div>
+                
+                <div class="header-item" id="auth-header-block"></div>
+            </div>
+        </header>
+
+        <div class="content">
+            <img src="img/logo_black.png" alt="NOCT" id="main-logo">
+            <div class="tagline">NOCT <span data-key="galerie">GALERIE</span></div>
+             
+            <div class="search-wrapper" onclick="openSearchOverlay()">
+                <img src="img/lens_black.png" id="search-icon">
+                <input type="text" class="search-bar" id="search-input" placeholder="Chercher..." readonly>
+            </div>
+
+            <nav class="nav-group">
+                <a href="#" class="nav-link" data-key="archives">Archives</a>
+                <a href="expo.html" class="nav-link" data-key="expo">Exposition en cours</a>
+                <a href="about.html" class="nav-link" data-key="apropos">A PROPOS</a>
+            </nav>
+        </div>
+
+        <div class="scroll-invite" onclick="scrollToGallery()">
+            <span data-key="vitrine">Vitrine du mois</span>
+            <span class="arrow">↓</span>
+        </div>
+    </div>
+
+    <div id="auth-modal" onclick="closeAuthModal()">
+        <div class="modal-box" onclick="event.stopPropagation()">
+            <span class="modal-close" onclick="closeAuthModal()">&times;</span>
+            <div class="modal-title" data-key="modalTitle">Se connecter</div>
+            <div class="auth-providers-list">
+                <div id="google-signin-btn" class="google-signin-wrapper"></div>
+                <button class="provider-btn" onclick="simulateLogin('Instagram')">
+                    <img src="img/providers/instagram.png" class="provider-icon" onerror="this.style.display='none'"> Instagram
+                </button>
+                <button class="provider-btn" onclick="simulateLogin('TikTok')">
+                    <img src="img/providers/tiktok.png" class="provider-icon" onerror="this.style.display='none'"> TikTok
+                </button>
+                <button class="provider-btn" onclick="simulateLogin('X')">
+                    <img src="img/providers/x.png" class="provider-icon" onerror="this.style.display='none'"> X
+                </button>
+                <button class="provider-btn" onclick="noctLoginWithDeviantArt()">
+                    <img src="img/providers/deviantart.png" class="provider-icon" onerror="this.style.display='none'"> DeviantArt
+                </button>
+                <button class="provider-btn" onclick="noctLoginWithDiscord()">
+                    <img src="img/providers/discord.png" class="provider-icon" onerror="this.style.display='none'"> Discord
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="search-overlay" onclick="closeSearchOverlay()">
+        <span class="overlay-close" onclick="closeSearchOverlay()">&times;</span>
+        <div class="search-overlay-content-wrapper" onclick="event.stopPropagation()">
+            <div class="search-container-overlay">
+                <div class="search-input-wrapper-overlay">
+                    <img src="img/lens_black.png" id="overlay-search-icon">
+                    <input type="text" class="search-bar-overlay" id="overlay-search-input" placeholder="Chercher sur NOCT..." autocomplete="off">
+                </div>
+                <div class="search-filters">
+                    <button class="filter-btn active" data-key="filterAll" onclick="setSearchFilter('all', this)">Tout</button>
+                    <button class="filter-btn" data-key="filterArtists" onclick="setSearchFilter('artist', this)">Artistes</button>
+                    <button class="filter-btn" data-key="filterOeuvres" onclick="setSearchFilter('oeuvre', this)">Œuvres</button>
+                    <button class="filter-btn" id="genre-filter-toggle" data-key="filterGenres" onclick="toggleGenreDropdown(this)">Genres</button>
+                </div>
+                <div class="genres-dropdown" id="genres-container">
+                    <button class="genre-sub-btn" data-key="genreIllusDig" onclick="setGenreSubFilter('illustration digitale', this)">Illustration Digitale</button>
+                    <button class="genre-sub-btn" data-key="genreIllusTrad" onclick="setGenreSubFilter('illustration traditionnelle', this)">Illustration Traditionnelle</button>
+                    <button class="genre-sub-btn" data-key="genreAnim2d" onclick="setGenreSubFilter('animation 2d', this)">Animation 2D</button>
+                    <button class="genre-sub-btn" data-key="genreAnim3d" onclick="setGenreSubFilter('animation 3d', this)">Animation 3D</button>
+                    <button class="genre-sub-btn" data-key="genreSculptTrad" onclick="setGenreSubFilter('sculpture traditionnelle', this)">Sculpture Traditionnelle</button>
+                    <button class="genre-sub-btn" data-key="genreSculptDig" onclick="setGenreSubFilter('sculpture digitale', this)">Sculpture Digitale</button>
+                </div>
+            </div>
+            <div class="search-view-container">
+                <div id="history-section">
+                    <div class="search-section-title">
+                        <span data-key="recentSearch">Recherches récentes</span>
+                        <button class="clear-history-btn" data-key="clearHistory" onclick="clearAllHistory()">Tout effacer</button>
+                    </div>
+                    <div class="history-list" id="history-items-target"></div>
+                </div>
+                <div id="results-section">
+                    <div class="search-section-title">
+                        <span id="results-count-text">Résultats de recherche</span>
+                    </div>
+                    <div class="results-grid" id="results-grid-target"></div>
+                    <div class="no-results" id="no-results-message" data-key="noResults">Aucun résultat. </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="gallery-section" id="gallery-target">
+        <h2 style="text-align: center; letter-spacing: 5px;">
+            <span data-key="decouvrir">DÉCOUVRIR</span> [NOM DE L'ARTISTE]
+        </h2>
+        <div class="mosaic-grid">
+            <div class="mosaic-container">
+                <img src="img/V_01.png" class="mosaic-item" onclick="openLightbox(0)" alt="Oeuvre 1">
+                <div class="mosaic-label">Illustration Digitale</div>
+            </div>
+            <div class="mosaic-container">
+                <img src="img/V_02.png" class="mosaic-item" onclick="openLightbox(1)" alt="Oeuvre 2">
+                <div class="mosaic-label">Illustration Digitale</div>
+            </div>
+            <div class="mosaic-container">
+                <img src="img/V_03.png" class="mosaic-item" onclick="openLightbox(2)" alt="Oeuvre 3">
+                <div class="mosaic-label">Illustration Digitale</div>
+            </div>
+            <div class="mosaic-container">
+                <img src="img/V_04.png" class="mosaic-item" onclick="openLightbox(3)" alt="Oeuvre 4">
+                <div class="mosaic-label">Illustration Digitale</div>
+            </div>
+            <div class="mosaic-container">
+                <img src="img/V_05.png" class="mosaic-item" onclick="openLightbox(4)" alt="Oeuvre 5">
+                <div class="mosaic-label">Illustration Digitale</div>
+            </div>
+            <div class="mosaic-container">
+                <img src="img/V_06.png" class="mosaic-item" onclick="openLightbox(5)" alt="Oeuvre 6">
+                <div class="mosaic-label">Illustration Digitale</div>
+            </div>
+            <div class="mosaic-container">
+                <img src="img/V_07.png" class="mosaic-item" onclick="openLightbox(6)" alt="Oeuvre 7">
+                <div class="mosaic-label">Illustration Digitale</div>
+            </div>
+            <div class="mosaic-container">
+                <img src="img/V_08.png" class="mosaic-item" onclick="openLightbox(7)" alt="Oeuvre 8">
+                <div class="mosaic-label">Illustration Digitale</div>
+            </div>
+            <div class="mosaic-container">
+                <img src="img/V_09.png" class="mosaic-item" onclick="openLightbox(8)" alt="Oeuvre 9">
+                <div class="mosaic-label">Illustration Digitale</div>
+            </div>
+            <div class="mosaic-container">
+                <img src="img/V_10.png" class="mosaic-item" onclick="openLightbox(9)" alt="Oeuvre 10">
+                <div class="mosaic-label">Illustration Digitale</div>
+            </div>
+        </div>
+    <footer>
+        <div>&copy; 2026 NOCT GALERIE</div>
+        <div class="footer-links">
+            <a href="mailto:contact@noct.com">Contact</a>
+            <a href="rules.html">Règlement Intérieur</a>
+        </div>
+    </footer>
+
+    <div id="lightbox">
+        <span class="close-btn" onclick="closeLightbox()">&times;</span>
+        <span class="lb-arrow lb-prev" onclick="navigateLightbox(-1)">&lsaquo;</span>
+        <div class="lightbox-wrapper">
+            <img id="lightbox-img" src="" onclick="handleZoom(event)" onmousemove="moveZoom(event)">
+        </div>
+        <span class="lb-arrow lb-next" onclick="navigateLightbox(1)">&rsaquo;</span>
+    </div>
+
+    <script src="https://accounts.google.com/gsi/client" async></script>
+    <script src="js/noct-data.js"></script>
+    <script src="js/noct-shared.js"></script>
+    <script>
+        const body = document.getElementById('main-body');
+        const slide1 = document.getElementById('slide1');
+        const slide2 = document.getElementById('slide2');
+        const slideshowContainer = document.getElementById('slideshow-container');
+        const lbImg = document.getElementById('lightbox-img');
+        const themesImages = {
+            dark: ['img/BG_4.png', 'img/BG_5.png', 'img/BG_6.png'],
+            light: ['img/BG_1.png', 'img/BG_2.png', 'img/BG_3.png']
+        };
+        const mosaicImages = [
+            'img/V_01.png',
+            'img/V_02.png',
+            'img/V_03.png',
+            'img/V_04.png',
+            'img/V_05.png',
+            'img/V_06.png',
+            'img/V_07.png',
+            'img/V_08.png',
+            'img/V_09.png',
+            'img/V_10.png'
+        ];
+        let currentSlideIndex = 0;
+        let currentLang = 'fr';
+        let currentLightboxIndex = 0;
+        let isZoomed = false;
+        let activeFilter = 'all';
+        let activeGenreFilter = '';
+
+        // DICTIONNAIRE INTÉGRAL DES 12 LANGUES RESTAURÉ ENTIÈREMENT
+        const translations = {
+            fr: { theme: "THÈME", langue: "LANGUE", galerie: "GALERIE", archives: "Archives", expo: "Exposition en cours", apropos: "A PROPOS", vitrine: "Vitrine du mois", decouvrir: "DÉCOUVRIR", modalTitle: "Se connecter", defaultUser: "Utilisateur", filterAll: "Tout", filterArtists: "Artistes", filterOeuvres: "Œuvres", filterExpos: "Expositions", filterGenres: "Genres", genreIllusDig: "Illustration Digitale", genreIllusTrad: "Illustration Traditionnelle", genreAnim2d: "Animation 2D", genreAnim3d: "Animation 3D", genreSculptTrad: "Sculpture Traditionnelle", genreSculptDig: "Sculpture Digitale", footerContact: "Contact", footerRules: "Règlement Intérieur", recentSearch: "Recherches récentes", clearHistory: "Tout effacer", noResults: "Aucun résultat ne correspond à votre recherche." },
+            en: { theme: "THEME", langue: "LANGUAGE", galerie: "GALLERY", archives: "Archives", expo: "Current Exhibition", apropos: "ABOUT", vitrine: "Showcase of the month", decouvrir: "DISCOVER", modalTitle: "Login", defaultUser: "User", filterAll: "All", filterArtists: "Artists", filterOeuvres: "Artworks", filterExpos: "Exhibitions", filterGenres: "Genres", genreIllusDig: "Digital Illustration", genreIllusTrad: "Traditional Illustration", genreAnim2d: "2D Animation", genreAnim3d: "3D Animation", genreSculptTrad: "Traditional Sculpture", genreSculptDig: "Digital Sculpture", footerContact: "Contact", footerRules: "Internal Regulations", recentSearch: "Recent Searches", clearHistory: "Clear all", noResults: "No results match your search." },
+            zh: { theme: "主题", langue: "语言", galerie: "画廊", archives: "档案", expo: "当前展览", apropos: "关于我们", vitrine: "本月橱窗", decouvrir: "发现", modalTitle: "登录", defaultUser: "用户", filterAll: "全部", filterArtists: "艺术家", filterOeuvres: "作品", filterExpos: "展览", filterGenres: "流派", genreIllusDig: "数码插画", genreIllusTrad: "传统插画", genreAnim2d: "2D动画", genreAnim3d: "3D动画", genreSculptTrad: "传统雕塑", genreSculptDig: "数码雕塑", footerContact: "联系我们", footerRules: "内部规章", recentSearch: "最近搜索", clearHistory: "清除全部", noResults: "没有找到符合搜索条件的结果。" },
+            ru: { theme: "ТЕМА", langue: "ЯЗЫК", galerie: "ГАЛЕРЕЯ", archives: "Архивы", expo: "Текущая выставка", apropos: "О НАС", vitrine: "Витрина месяца", decouvrir: "ОТКРЫТЬ", modalTitle: "Войти", defaultUser: "Пользователь", filterAll: "Все", filterArtists: "Художники", filterOeuvres: "Работы", filterExpos: "Выставки", filterGenres: "Жанры", genreIllusDig: "Цифровая иллюстрация", genreIllusTrad: "Традиционная иллюстрация", genreAnim2d: "2D анимация", genreAnim3d: "3D анимация", genreSculptTrad: "Традиционная Скульптура", genreSculptDig: "Цифровая Скульптура", footerContact: "Контакты", footerRules: "Внутренний регламент", recentSearch: "История поиска", clearHistory: "Очистить всё", noResults: "Ничего не найдено." },
+            ar: { theme: "المظهر", langue: "اللغة", galerie: "المعرض", archives: "الأرشيف", expo: "المعرض الحالي", apropos: "حول المعرض", vitrine: "واجهة العرض للشهر", decouvrir: "اكتشف", modalTitle: "تسجيل الدخول", defaultUser: "مستخدم", filterAll: "الكل", filterArtists: "الفنانين", filterOeuvres: "الأعمال الفنية", filterExpos: "المعارض", filterGenres: "الأنواع", genreIllusDig: "الرسم الرقمي", genreIllusTrad: "الرسم التقليدي", genreAnim2d: "رسوم متحركة 2D", genreAnim3d: "رسوم متحركة 3D", genreSculptTrad: "النحت التقليدي", genreSculptDig: "النحت الرقمي", footerContact: "اتصل بنا", footerRules: "اللوائح الداخلية", recentSearch: "عمليات البحث الأخيرة", clearHistory: "مسح الكل", noResults: "لا توجد نتائج تطابق بحثك." },
+            ja: { theme: "テーマ", langue: "言語", galerie: "ギャラリー", archives: "アーカイブ", expo: "現在の展覧会", apropos: "会社概要", vitrine: "今月のショーケース", decouvrir: "発見する", modalTitle: "ログイン", defaultUser: "ユーザー", filterAll: "すべて", filterArtists: "アーティスト", filterOeuvres: "アートワーク", filterExpos: "展覧会", filterGenres: "ジャンル", genreIllusDig: "デジタルイラスト", genreIllusTrad: "アナログイラスト", genreAnim2d: "2Dアニメーション", genreAnim3d: "3Dアニメーション", genreSculptTrad: "伝統彫刻", genreSculptDig: "デジタル彫刻", footerContact: "お問い合わせ", footerRules: "利用規約", recentSearch: "最近の検索", clearHistory: "すべて削除", noResults: "検索結果が見つかりませんでした。" },
+            pt: { theme: "TEMA", langue: "IDIOMA", galerie: "GALERIA", archives: "Arquivos", expo: "Exposição Atual", apropos: "SOBRE", vitrine: "Vitrine do mês", decouvrir: "DESCOBRIR", modalTitle: "Entrar", defaultUser: "Usuário", filterAll: "Tudo", filterArtists: "Artistas", filterOeuvres: "Obras", filterExpos: "Exposições", filterGenres: "Gêneros", genreIllusDig: "Ilustração Digital", genreIllusTrad: "Ilustração Tradicional", genreAnim2d: "Animação 2D", genreAnim3d: "Animação 3D", genreSculptTrad: "Escultura Tradicional", genreSculptDig: "Escultura Digital", footerContact: "Contato", footerRules: "Regulamento Interno", recentSearch: "Pesquisas recentes", clearHistory: "Limpar tudo", noResults: "Nenhum résultat corresponde à sua pesquisa." },
+            de: { theme: "THEMA", langue: "SPRACHE", galerie: "GALERIE", archives: "Archive", expo: "Aktuelle Ausstellung", apropos: "ÜBER UNS", vitrine: "Schaufenster des Monats", decouvrir: "ENTDECKEN", modalTitle: "Einloggen", defaultUser: "Benutzer", filterAll: "Alle", filterArtists: "Künstler", filterOeuvres: "Kunstwerke", filterExpos: "Ausstellungen", filterGenres: "Genres", genreIllusDig: "Digitale Illustration", genreIllusTrad: "Traditionelle Illustration", genreAnim2d: "2D-Animation", genreAnim3d: "3D-Animation", genreSculptTrad: "Traditionelle Skulptur", genreSculptDig: "Digitale Skulptur", footerContact: "Kontakt", footerRules: "Hausordnung", recentSearch: "Letzte Suchen", clearHistory: "Alles löschen", noResults: "Keine Ergebnisse für Ihre Suche gefunden." },
+            es: { theme: "TEMA", langue: "IDIOMA", galerie: "GALERÍA", archives: "Archivos", expo: "Exposición Actual", apropos: "ACERCA DE", vitrine: "Vitrina del mes", decouvrir: "DESCUBRIR", modalTitle: "Iniciar sesión", defaultUser: "Usuario", filterAll: "Todo", filterArtists: "Artistas", filterOeuvres: "Obras", filterExpos: "Exposiciones", filterGenres: "Géneros", genreIllusDig: "Ilustración Digital", genreIllusTrad: "Ilustración Tradicional", genreAnim2d: "Animación 2D", genreAnim3d: "Animación 3D", genreSculptTrad: "Escultura Tradicional", genreSculptDig: "Escultura Digital", footerContact: "Contacto", footerRules: "Reglamento Interno", recentSearch: "Búsquedas recientes", clearHistory: "Borrar todo", noResults: "Ningún resultado coincide con su búsqueda." },
+            ko: { theme: "테마", langue: "언어", galerie: "갤러리", archives: "아카이브", expo: "현재 전시회", apropos: "소개", vitrine: "이달의 쇼케이스", decouvrir: "발견하다", modalTitle: "로그인", defaultUser: "사용자", filterAll: "전체", filterArtists: "작가", filterOeuvres: "작품", filterExpos: "전시회", filterGenres: "장르", genreIllusDig: "디지털 일러스트", genreIllusTrad: "전통 일러스트", genreAnim2d: "2D 애니메이션", genreAnim3d: "3D 애니메이션", genreSculptTrad: "전통 조각", genreSculptDig: "디지털 조각", footerContact: "문의하기", footerRules: "내부 규정", recentSearch: "최근 검색", clearHistory: "전체 삭제", noResults: "검색 결과가 없습니다." },
+            th: { theme: "ธีม", langue: "ภาษา", galerie: "แกลเลอรี", archives: "คลังข้อมูล", expo: "นิทรรศการปัจจุบัน", apropos: "เกี่ยวกับเรา", vitrine: "ตู้โชว์ประจำเดือน", decouvrir: "ค้นพบ", modalTitle: "เข้าสู่ระบบ", defaultUser: "ผู้ใช้งาน", filterAll: "ทั้งหมด", filterArtists: "ศิลปิน", filterOeuvres: "ผลงาน", filterExpos: "นิทรรศการ", filterGenres: "ประเภท", genreIllusDig: "ภาพประกอบดิจิทัล", genreIllusTrad: "ภาพประกอบดั้งเดิม", genreAnim2d: "แอนิเมชัน 2 มิติ", genreAnim3d: "แอนิเมชัน 3 มิติ", genreSculptTrad: "ประติกรรมดั้งเดิม", genreSculptDig: "ประติมากรรมดิจิทัล", footerContact: "ติดต่อ", footerRules: "กฎระเบียบภายใน", recentSearch: "การค้นหาล่าสุด", clearHistory: "ล้างทั้งหมด", noResults: "ไม่พบผลลัพธ์ที่ตรงกับการค้นหาของคุณ" },
+            vi: { theme: "GIAO DIỆN", langue: "NGÔN NGỮ", galerie: "PHÒNG TRƯNG BÀY", archives: "Lưu trữ", expo: "Triển lãm hiện tại", apropos: "GIỚI THIỆU", vitrine: "Trưng bày của tháng", decouvrir: "KHÁM PHÁ", modalTitle: "Đăng nhập", defaultUser: "Người dùng", filterAll: "Tất cả", filterArtists: "Nghệ sĩ", filterOeuvres: "Tác phẩm", filterExpos: "Triển lãm", filterGenres: "Thể loại", genreIllusDig: "Minh họa Kỹ thuật số", genreIllusTrad: "Minh họa Truyền thống", genreAnim2d: "Hoạt hình 2D", genreAnim3d: "Hoạt hình 3D", genreSculptTrad: "Điêu khắc Truyền thống", genreSculptDig: "Điêu khắc Kỹ thuật số", footerContact: "Liên hệ", footerRules: "Quy định Nội bộ", recentSearch: "Tìm kiếm gần đây", clearHistory: "Xóa tất cả", noResults: "Không có kết quả nào phù hợp với tìm kiếm của bạn." }
+        };
+
+    
+        let searchHistory = JSON.parse(localStorage.getItem('searchHistory')) || [];
+
+        document.getElementById('overlay-search-input').addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase().trim();
+            performSearch(query);
+        });
+
+        document.getElementById('overlay-search-input').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                const query = e.target.value.trim();
+                if (query) {
+                    addToHistory(query);
+                }
+            }
+        });
+
+        function performSearch(query) {
+            const grid = document.getElementById('results-grid-target');
+            const noResults = document.getElementById('no-results-message');
+            
+            if (!query && !activeGenreFilter) {
+                grid.classList.remove('active');
+                noResults.style.display = 'none';
+                document.getElementById('history-section').style.display = 'block';
+                return;
+            }
+
+            document.getElementById('history-section').style.display = 'none';
+            grid.innerHTML = "";
+            let matchCount = 0;
+
+            NOCT_ARTISTS.forEach(artist => {
+                const matchesArtist = artist.name.toLowerCase().includes(query);
+                const matchesGenre = artist.genre.toLowerCase().includes(query) || (activeGenreFilter && artist.genre.toLowerCase() === activeGenreFilter.toLowerCase());
+
+                if ((activeFilter === 'all' || activeFilter === 'artist') && !activeGenreFilter) {
+                    if (matchesArtist || matchesGenre) {
+                        matchCount++;
+                        grid.appendChild(createResultCard(artist.name, "Artiste", `expo.html?search=${encodeURIComponent(artist.name)}`, artist.artworks[0]?.src || "img/logo_black.png"));
+                    }
+                }
+
+                if (artist.artworks) {
+                    artist.artworks.forEach(art => {
+                        const matchesTitle = art.title ? art.title.toLowerCase().includes(query) : false;
+                        const allowByFilter = (activeFilter === 'all' || activeFilter === 'oeuvre');
+                        const allowByGenre = !activeGenreFilter || artist.genre.toLowerCase() === activeGenreFilter.toLowerCase();
+
+                        if (allowByFilter && allowByGenre) {
+                            if (matchesTitle || matchesArtist || (query === "" && activeGenreFilter)) {
+                                matchCount++;
+                                grid.appendChild(createResultCard(art.title || "Sans titre", `Œuvre - ${artist.name}`, `expo.html?search=${encodeURIComponent(artist.name)}`, art.src));
+                            }
+                        }
+                    });
+                }
+            });
+
+            if ((activeFilter === 'all') && !activeGenreFilter && query) {
+                NOCT_PAGES_INDEX.forEach(page => {
+                    if (page.title.toLowerCase().includes(query) || page.keywords.toLowerCase().includes(query)) {
+                        matchCount++;
+                        grid.appendChild(createResultCard(page.title, page.meta, page.url, "img/logo_black.png"));
+                    }
+                });
+            }
+
+            if (matchCount > 0) {
+                grid.classList.add('active');
+                noResults.style.display = 'none';
+            } else {
+                grid.classList.remove('active');
+                noResults.style.display = 'block';
+            }
+        }
+
+        function createResultCard(title, meta, url, imgSrc) {
+            const a = document.createElement('a');
+            a.className = "result-card";
+            a.href = url;
+            a.innerHTML = `
+                <div class="result-img-wrapper">
+                    <img src="${imgSrc}" class="result-img" alt="${title}">
+                </div>
+                <div class="result-info">
+                    <div class="result-title">${title}</div>
+                    <div class="result-meta">${meta}</div>
+                </div>
+            `;
+            return a;
+        }
+
+        function setSearchFilter(type, button) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+            activeFilter = type;
+            activeGenreFilter = "";
+            document.querySelectorAll('.genre-sub-btn').forEach(btn => btn.classList.remove('active'));
+
+            const query = document.getElementById('overlay-search-input').value.toLowerCase().trim();
+            performSearch(query);
+        }
+
+        function setGenreSubFilter(genreName, button) {
+            const alreadyActive = button.classList.contains('active');
+            document.querySelectorAll('.genre-sub-btn').forEach(btn => btn.classList.remove('active'));
+            
+            if (alreadyActive) {
+                activeGenreFilter = "";
+            } else {
+                button.classList.add('active');
+                activeGenreFilter = genreName;
+            }
+
+            const query = document.getElementById('overlay-search-input').value.toLowerCase().trim();
+            performSearch(query);
+        }
+
+        function toggleGenreDropdown(button) {
+            const container = document.getElementById('genres-container');
+            container.classList.toggle('active');
+            button.classList.toggle('active');
+        }
+
+        function addToHistory(query) {
+            searchHistory = searchHistory.filter(h => h.toLowerCase() !== query.toLowerCase());
+            searchHistory.unshift(query);
+            if (searchHistory.length > 5) searchHistory.pop();
+            localStorage.setItem('searchHistory', JSON.stringify(searchHistory));
+            renderHistory();
+        }
+
+        function removeHistoryItem(index, event) {
+            event.stopPropagation();
+            searchHistory.splice(index, 1);
+            localStorage.setItem('searchHistory', JSON.stringify(searchHistory));
+            renderHistory();
+        }
+
+        function clearAllHistory() {
+            searchHistory = [];
+            localStorage.removeItem('searchHistory');
+            renderHistory();
+        }
+
+        function renderHistory() {
+            const container = document.getElementById('history-items-target');
+            if (!container) return;
+            container.innerHTML = "";
+            if (searchHistory.length === 0) {
+                document.getElementById('history-section').style.display = 'none';
+                return;
+            }
+            if (!document.getElementById('overlay-search-input').value.trim() && !activeGenreFilter) {
+                document.getElementById('history-section').style.display = 'block';
+            }
+            searchHistory.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = "history-item";
+                div.onclick = () => {
+                    document.getElementById('overlay-search-input').value = item;
+                    performSearch(item.toLowerCase().trim());
+                };
+                div.innerHTML = `
+                    <div class="history-text"><span>🕒</span> ${item}</div>
+                    <button class="remove-history-item" onclick="removeHistoryItem(${index}, event)">&times;</button>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        /* CHANGEMENT DE LANGUE */
+        function changeLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('siteLang', lang);
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const key = el.getAttribute('data-key');
+                if (translations[lang] && translations[lang][key]) {
+                    if (el.tagName === 'INPUT' && el.hasAttribute('placeholder')) {
+                        el.placeholder = translations[lang][key];
+                    } else if (el.classList.contains('scroll-invite') || el.tagName === 'H2') {
+                        // Conserve la structure imbriquée des éléments complexes
+                        const span = el.querySelector('[data-key]');
+                        if(span) span.innerText = translations[lang][key];
+                    } else {
+                        el.innerText = translations[lang][key];
+                    }
+                }
+            });
+            updateAllVisuals();
+        }
+
+        /* Appelé par updateAllVisuals() (js/noct-shared.js) pour resynchroniser le diaporama sur le thème actif */
+        function noctUpdateSlideshowVisuals(isDark) {
+            const currentSet = themesImages[isDark ? 'dark' : 'light'];
+            slide1.style.backgroundImage = `url('${currentSet[currentSlideIndex % currentSet.length]}')`;
+            slide2.style.backgroundImage = `url('${currentSet[(currentSlideIndex + 1) % currentSet.length]}')`;
+        }
+
+        function updateSlideshow() {
+            const isDark = body.classList.contains('dark-mode');
+            const currentSet = themesImages[isDark ? 'dark' : 'light'];
+            currentSlideIndex = (currentSlideIndex + 1) % currentSet.length;
+
+            if (slide1.classList.contains('active')) {
+                slide2.style.backgroundImage = `url('${currentSet[currentSlideIndex]}')`;
+                slide1.classList.remove('active');
+                slide2.classList.add('active');
+            } else {
+                slide1.style.backgroundImage = `url('${currentSet[currentSlideIndex]}')`;
+                slide2.classList.remove('active');
+                slide1.classList.add('active');
+            }
+        }
+
+        /* NAVIGATION INTERFACE UI */
+        function scrollToGallery() {
+            document.getElementById('gallery-target').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function openSearchOverlay() {
+            const overlay = document.getElementById('search-overlay');
+            overlay.classList.add('active');
+            document.getElementById('overlay-search-input').focus();
+            renderHistory();
+        }
+
+        function closeSearchOverlay() {
+            document.getElementById('search-overlay').classList.remove('active');
+        }
+
+        /* GESTION ET SECURISATION LIGHTBOX (ZOOM INTEGRAL) */
+        function openLightbox(index) {
+            currentLightboxIndex = index;
+            lbImg.src = mosaicImages[currentLightboxIndex];
+            document.getElementById('lightbox').style.display = 'flex';
+            resetZoom();
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+            resetZoom();
+        }
+
+        function handleZoom(e) {
+            isZoomed = !isZoomed;
+            if (isZoomed) {
+                lbImg.style.transform = "scale(2.5)";
+                lbImg.style.cursor = "zoom-out";
+                moveZoom(e);
+            } else {
+                resetZoom();
+            }
+        }
+
+        function resetZoom() {
+            isZoomed = false;
+            lbImg.style.transform = "scale(1)";
+            lbImg.style.transformOrigin = "center center";
+            lbImg.style.cursor = "zoom-in";
+        }
+
+        function moveZoom(e) {
+            if (!isZoomed) return;
+            const rect = lbImg.getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / rect.width) * 100;
+            const y = ((e.clientY - rect.top) / rect.height) * 100;
+            lbImg.style.transformOrigin = `${x}% ${y}%`;
+        }
+
+        function navigateLightbox(dir) {
+            currentLightboxIndex = (currentLightboxIndex + dir + mosaicImages.length) % mosaicImages.length;
+            lbImg.src = mosaicImages[currentLightboxIndex];
+            resetZoom();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeLightbox();
+                closeSearchOverlay();
+                closeAuthModal();
+            }
+            if (document.getElementById('lightbox').style.display === 'flex') {
+                if (e.key === 'ArrowRight') navigateLightbox(1);
+                if (e.key === 'ArrowLeft') navigateLightbox(-1);
+            }
+        });
+
+        /* INITIALISATION SÉCURISÉE AU CHARGEMENT */
+        function applyPersistentThemeAndLanguage() {
+            const savedTheme = localStorage.getItem('siteTheme') || 'dark';
+            if (savedTheme === 'light') {
+                body.classList.remove('dark-mode');
+            } else {
+                body.classList.add('dark-mode');
+            }
+
+            const savedLang = localStorage.getItem('siteLang') || navigator.language.slice(0, 2);
+            currentLang = ['en','zh','fr','ru','ar','ja','pt','de','es','ko','th','vi'].includes(savedLang) ? savedLang : 'en';
+
+            changeLanguage(currentLang); // appelle updateAllVisuals() (js/noct-shared.js), qui rafraîchit aussi le bloc connexion
+        }
+
+        applyPersistentThemeAndLanguage();
+        setInterval(updateSlideshow, 10000);
+    </script>
+</body>
+</html>

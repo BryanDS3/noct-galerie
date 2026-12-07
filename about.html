@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NOCT - À Propos</title>
+    <link rel="stylesheet" href="css/shared.css">
+    <style>
+        body, html {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- HEADER ALIGNÉ SUR TROIS AXES --- */
+        header { 
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            padding: 20px 40px; 
+            border-bottom: 1px solid var(--accent-grey); 
+            background: var(--bg-solid); z-index: 1000; height: 40px;
+        }
+        
+        .header-left { display: flex; align-items: center; justify-content: flex-start; }
+        .header-right { display: flex; align-items: center; gap: 35px; justify-content: flex-end; }
+
+        .header-item {
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px; 
+            font-size: 0.75rem; display: flex; align-items: center; gap: 10px; color: inherit; 
+            position: relative;
+            padding-bottom: 10px;
+            margin-bottom: -10px;
+        }
+        .icon-header { width: 22px; height: auto; } 
+        
+        /* MENU DÉROULANT */
+        .dropdown {
+            display: none;
+            position: absolute; top: 25px; right: 0;
+            background: var(--bg-solid); border: 1px solid var(--accent-grey);
+            padding: 10px 0; list-style: none; min-width: 160px;
+            z-index: 1000; box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .dropdown::before {
+            content: ''; position: absolute; top: -15px; left: 0; width: 100%; height: 15px;
+        }
+        .header-item:hover .dropdown { display: block; }
+        .dropdown li { padding: 8px 15px; font-size: 0.8rem; cursor: pointer; text-transform: none; letter-spacing: 0; color: var(--text-color); }
+        .dropdown li:hover { background: var(--accent-grey); }
+
+        .logo-center { display: flex; justify-content: center; align-items: center; }
+        .logo-mini { width: 30px; cursor: pointer; }
+
+        /* --- LAYOUT --- */
+        .about-container { max-width: 900px; margin: 60px auto; padding: 0 40px; flex: 1; width: 100%; box-sizing: border-box; }
+
+        .page-title {
+            font-family: 'AvantGardeBold', sans-serif;
+            font-size: 2.5rem; letter-spacing: 4px; text-transform: uppercase;
+            margin-bottom: 50px; text-align: left;
+        }
+
+        .section-concept { margin-bottom: 60px; }
+        .section-title {
+            font-family: 'LouisGeorgeCafe', sans-serif;
+            font-weight: bold; font-size: 1.4rem; letter-spacing: 2px;
+            text-transform: uppercase; margin-bottom: 20px;
+            text-align: left;
+        }
+        .text-p { font-size: 1.1rem; line-height: 1.8; text-align: justify; color: var(--text-color); opacity: 0.9; margin-bottom: 20px; }
+
+        .key-facts { display: flex; gap: 40px; margin: 40px 0; }
+        .fact-box { flex: 1; border-left: 2px solid var(--text-color); padding-left: 20px; }
+        .fact-number { font-family: 'AvantGardeBold', sans-serif; font-size: 2rem; margin-bottom: 5px; }
+        .fact-label { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; color: var(--meta-grey); }
+
+        .participation-panel {
+            background: var(--panel-bg);
+            padding: 40px; border-radius: 6px;
+            border: 1px solid var(--accent-grey); margin-top: 60px;
+        }
+        
+        .submit-btn {
+            display: inline-block;
+            font-family: 'LouisGeorgeCafe', sans-serif;
+            font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px;
+            color: var(--text-color); background: transparent;
+            border: 1px solid var(--text-color); padding: 12px 30px;
+            margin-top: 15px; cursor: pointer; border-radius: 4px; text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .submit-btn:hover { background: var(--text-color); color: var(--bg-solid); }
+
+        /* --- LOGO SIGNATURE --- */
+        .signature-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 80px 0 40px 0;
+            opacity: 0.6;
+            transition: opacity 0.3s;
+        }
+        .signature-container:hover { opacity: 1; }
+        #logo-signature { width: 120px; height: auto; margin-bottom: 10px; }
+        .signature-tagline { font-family: 'AvantGardeBold', sans-serif; letter-spacing: 5px; font-size: 0.8rem; }
+
+        /* --- FOOTER --- */
+        footer {
+            border-top: 1px solid var(--accent-grey);
+            padding: 40px 50px;
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 0.8rem; color: var(--meta-grey); text-transform: uppercase; letter-spacing: 1px;
+        }
+        .footer-links { display: flex; gap: 30px; }
+        .footer-links a { color: inherit; text-decoration: none; transition: color 0.2s; }
+        .footer-links a:hover { color: var(--text-color); }
+
+        /* --- MOBILE (téléphones) --- */
+        @media (max-width: 600px) {
+            header { padding: 12px 15px; height: auto; min-height: 40px; }
+            .header-left, .header-right { gap: 14px; }
+            .header-item { font-size: 0.6rem; gap: 5px; padding-bottom: 8px; margin-bottom: -8px; }
+            .icon-header { width: 16px; }
+            .logo-mini { width: 24px; }
+
+            .about-container { padding: 0 20px; margin: 30px auto; }
+            .page-title { font-size: 1.6rem; letter-spacing: 2px; margin-bottom: 30px; }
+            .section-title { font-size: 1.1rem; }
+            .text-p { font-size: 1rem; text-align: left; }
+            .key-facts { flex-direction: column; gap: 20px; }
+            .participation-panel { padding: 25px 20px; }
+
+            footer { flex-direction: column; gap: 15px; padding: 30px 20px; text-align: center; }
+            .footer-links { gap: 20px; }
+        }
+    </style>
+</head>
+<body id="main-body" class="dark-mode">
+
+    <header>
+        <div class="header-left">
+            <div class="header-item" onclick="toggleTheme()">
+                <span id="txt-theme">THEME</span> 
+                <img src="img/theme_black.png" id="theme-icon" class="icon-header">
+            </div>
+        </div>
+        
+        <div class="logo-center">
+            <a href="index.html">
+                <img src="img/logo_white.png" id="logo-header" class="logo-mini" alt="Retour Accueil">
+            </a>
+        </div>
+
+        <div class="header-right">
+            <div class="header-item">
+                <span id="txt-langue">LANGUE</span> 
+                <img src="img/languages_black.png" id="lang-icon" class="icon-header">
+                <ul class="dropdown">
+                    <li onclick="changeLanguage('en')">English</li>
+                    <li onclick="changeLanguage('zh')">中文</li>
+                    <li onclick="changeLanguage('fr')">Français</li>
+                    <li onclick="changeLanguage('ru')">Русский</li>
+                    <li onclick="changeLanguage('ar')">العربية</li>
+                    <li onclick="changeLanguage('ja')">日本語</li>
+                    <li onclick="changeLanguage('pt')">Português</li>
+                    <li onclick="changeLanguage('de')">Deutsch</li>
+                    <li onclick="changeLanguage('es')">Español</li>
+                    <li onclick="changeLanguage('ko')">한국어</li>
+                    <li onclick="changeLanguage('th')">ไทย</li>
+                    <li onclick="changeLanguage('vi')">Tiếng Việt</li>
+                </ul>
+            </div>
+            <div class="header-item" id="auth-header-block"></div>
+        </div>
+    </header>
+
+    <!-- FENÊTRE DE CONNEXION ALIGNÉE SUR EXPO -->
+    <div id="auth-modal" onclick="closeAuthModal()">
+        <div class="modal-box" onclick="event.stopPropagation()">
+            <span class="modal-close" onclick="closeAuthModal()">&times;</span>
+            <div class="modal-title" id="modal-login-title" data-key="modalTitle">Se connecter</div>
+            <div class="auth-providers-list">
+                <div id="google-signin-btn" class="google-signin-wrapper"></div>
+                <button class="provider-btn" onclick="simulateLogin('Instagram')">
+                    <img src="img/providers/instagram.png" class="provider-icon" onerror="this.style.display='none'"> Instagram
+                </button>
+                <button class="provider-btn" onclick="simulateLogin('TikTok')">
+                    <img src="img/providers/tiktok.png" class="provider-icon" onerror="this.style.display='none'"> TikTok
+                </button>
+                <button class="provider-btn" onclick="simulateLogin('X')">
+                    <img src="img/providers/x.png" class="provider-icon" onerror="this.style.display='none'"> X
+                </button>
+                <button class="provider-btn" onclick="noctLoginWithDeviantArt()">
+                    <img src="img/providers/deviantart.png" class="provider-icon" onerror="this.style.display='none'"> DeviantArt
+                </button>
+                <button class="provider-btn" onclick="noctLoginWithDiscord()">
+                    <img src="img/providers/discord.png" class="provider-icon" onerror="this.style.display='none'"> Discord
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <main class="about-container">
+        <h1 class="page-title" id="about-main-title">Qu’est-ce que NOCT ?</h1>
+
+        <section class="section-concept">
+            <div class="section-title" id="title-objectifs">Nos objectifs</div>
+            <div class="text-p" id="p-objectifs">
+                NOCT est une galerie d’art, actuellement virtuelle, ayant pour mission d’offrir un espace d’expression, de visibilité et de rencontre aux passionnés ainsi qu’à celles et ceux désireux d’expérimenter.<br><br>
+                Nous souhaitons permettre aux artistes de rencontrer un public, des professionnels du monde de la culture, mais aussi d’échanger avec d’autres artistes.<br><br>
+                Pluridisciplinaire, NOCT souhaite toucher à de nombreux domaines et supports artistiques : peinture traditionnelle et digitale, sculpture traditionnelle et numérique, photographie, animation 2D et 3D, couture, poterie, poésie, etc.<br><br>
+                Le tout à travers des expositions à thème et des artistes différents mis en avant chaque mois.<br><br>
+                NOCT, c’est donc :
+            </div>
+            
+            <div class="key-facts">
+                <div class="fact-box">
+                    <div class="fact-number">2</div>
+                    <div class="fact-label" id="lbl-fact-1">Expositions à thème par an</div>
+                </div>
+                <div class="fact-box">
+                    <div class="fact-number">1</div>
+                    <div class="fact-label" id="lbl-fact-2">Vitrine d'artiste par mois</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-concept">
+            <div class="section-title" id="title-histoire">Notre Histoire</div>
+            <div class="text-p" id="p-histoire">
+                La galerie est née d’un ras-le-bol d’artistes à qui personne ne donnait de première chance.<br><br>
+                De son nom d’artiste “TIRED”, Laurence cofonde l’association Ecliipse avec une autre artiste partageant les mêmes visions. Ensemble, elles organisent des expositions à thème, principalement tournées vers des sujets psychologiques et humains.<br><br>
+                Ecliipse partageait les mêmes valeurs que NOCT : un accès à l’art pour tous, l’importance d’offrir une première opportunité, l’ouverture à tous les supports artistiques tant que c'est créé par l’humain, ainsi que le partage et la communauté.<br><br>
+                Après une pause de l’association par faute de salle pour exposer dans leur ville, Laurence ressent rapidement un manque de création et d’activité artistique. C’est alors qu’elle décide de lancer NOCT, avec comme ambition, à terme, d’ouvrir sa propre galerie physique.
+            </div>
+        </section>
+
+        <section class="participation-panel">
+            <div class="section-title" id="title-exposer" style="margin-bottom: 10px;">Exposer chez NOCT</div>
+            <div class="text-p" id="p-exposer" style="font-size: 1rem; margin-bottom: 15px;">
+                Chez NOCT, nous pensons que chacun mérite une chance d’exposer son univers.<br><br>
+                Pour participer, il suffit simplement de nous envoyer un portfolio ou un lien vers vos créations.<br><br>
+                Peu importe votre expérience, votre visibilité ou votre parcours : si vous avez envie de partager votre art et de respecter notre espace et notre communauté, vous avez votre place chez nous. Tous les niveaux, styles et supports artistiques sont les bienvenus !
+            </div>
+            <a href="mailto:contact@noctgalerie.com?subject=Candidature%20Portfolio%20-%20NOCT" class="submit-btn" id="btn-portfolio">Envoyer mon portfolio</a>
+        </section>
+
+        <div class="signature-container">
+            <img src="img/logo_white.png" id="logo-signature" alt="Signature NOCT">
+            <div class="signature-tagline">NOCT GALERIE</div>
+        </div>
+    </main>
+
+    <footer>
+        <div>&copy; 2026 NOCT GALERIE</div>
+        <div class="footer-links">
+            <a href="mailto:contact@noctgalerie.com">Contact</a>
+            <a href="rules.html">Règlement Intérieur</a>
+        </div>
+    </footer>
+
+    <script src="https://accounts.google.com/gsi/client" async></script>
+    <script src="js/noct-shared.js"></script>
+    <script>
+        const body = document.getElementById('main-body');
+        let currentLang = 'fr';
+
+        const translations = {
+            fr: {
+                theme: "THEME", langue: "LANGUE", connexion: "CONNEXION", profil: "PROFIL", deconnexion: "Déconnexion", modalTitle: "Se connecter",
+                title: "Qu’est-ce que NOCT ?", objTitle: "Nos objectifs",
+                objText: "NOCT est une galerie d’art, actuellement virtuelle, ayant pour mission d’offrir un espace d’expression, de visibilité et de rencontre aux passionnés ainsi qu’à celles et ceux désireux d’expérimenter.<br><br>Nous souhaitons permettre aux artistes de rencontrer un public, des professionnels du monde de la culture, mais aussi d’échanger avec d’autres artistes.<br><br>Pluridisciplinaire, NOCT souhaite toucher à de nombreux domaines et supports artistiques : peinture traditionnelle et digitale, sculpture traditionnelle et numérique, photographie, animation 2D et 3D, couture, poterie, poésie, etc.<br><br>Le tout à travers des expositions à thème et des artistes différents mis en avant chaque mois.<br><br>NOCT, c’est donc :",
+                fact1: "Expositions à thème par an", fact2: "Vitrine d'artiste par mois",
+                histTitle: "Notre Histoire",
+                histText: "La galerie est née d’un ras-le-bol d’artistes à qui personne ne donnait de première chance.<br><br>De son nom d’artiste “TIRED”, Laurence cofonde l’association Ecliipse avec une autre artiste partageant les mêmes visions. Ensemble, elles organisent des expositions à thème, principalement tournées vers des sujets psychologiques et humains.<br><br>Ecliipse partageait les mêmes valeurs que NOCT : un accès à l’art pour tous, l’importance d’offrir une première opportunité, l’ouverture à tous les supports artistiques tant que c'est créé par l’humain, ainsi que le partage et la communauté.<br><br>Après une pause de l’association par faute de salle pour exposer dans leur ville, Laurence ressent rapidement un manque de création et d’activité artistique. C’est alors qu’elle décide de lancer NOCT, avec comme ambition, à terme, d’ouvrir sa propre galerie physique.",
+                expTitle: "Exposer chez NOCT",
+                expText: "Chez NOCT, nous pensons que chacun mérite une chance d’exposer son univers.<br><br>Pour participer, il suffit simplement de nous envoyer un portfolio ou un lien vers vos créations.<br><br>Peu importe votre expérience, votre visibilité ou votre parcours : si vous avez envie de partager votre art et de respecter notre espace et notre communauté, vous avez votre place chez nous. Tous les niveaux, styles et supports artistiques sont les bienvenus !",
+                btnPort: "Envoyer mon portfolio"
+            },
+            en: {
+                theme: "THEME", langue: "LANGUAGE", connexion: "LOGIN", profil: "PROFILE", deconnexion: "Logout", modalTitle: "Log in",
+                title: "What is NOCT?", objTitle: "Our objectives",
+                objText: "NOCT is an art gallery, currently virtual, whose mission is to offer a space for expression, visibility, and encounters to enthusiasts as well as those wishing to experiment.<br><br>We want to allow artists to meet an audience, culture professionals, but also to exchange with other artists.<br><br>Multidisciplinary, NOCT wants to touch upon many artistic fields and mediums: traditional and digital painting, traditional and digital sculpture, photography, 2D and 3D animation, sewing, pottery, poetry, etc.<br><br>All through themed exhibitions and different artists highlighted every month.<br><br>NOCT is therefore:",
+                fact1: "Themed exhibitions per year", fact2: "Artist showcase per month",
+                histTitle: "Our History",
+                histText: "The gallery was born from a fatigue of artists to whom nobody gave a first chance.<br><br>Under her artist name 'TIRED', Laurence co-founded the Ecliipse association with another artist sharing the same visions. Together, they organized themed exhibitions, mainly focused on psychological and human subjects.<br><br>Ecliipse shared the same values as NOCT: access to art for all, the importance of offering a first opportunity, openness to all artistic mediums as long as it is human-created, as well as sharing and community.<br><br>After a hiatus of the association due to a lack of exhibition space in their city, Laurence quickly felt a lack of creation and artistic activity. That is when she decided to launch NOCT, with the long-term ambition of opening her own physical gallery.",
+                expTitle: "Exhibit at NOCT",
+                expText: "At NOCT, we believe everyone deserves a chance to exhibit their universe.<br><br>To participate, simply send us a portfolio or a link to your creations.<br><br>No matter your experience, visibility, or background: if you want to share your art and respect our space and community, you have a place with us. All levels, styles, and artistic mediums are welcome!",
+                btnPort: "Send my portfolio"
+            },
+            zh: {
+                theme: "主题", langue: "语言", connexion: "登录", profil: "个人资料", deconnexion: "登出", modalTitle: "登录",
+                title: "什么是 NOCT？", objTitle: "我们的目标",
+                objText: "NOCT 是一个艺术画廊，目前是虚拟的，其使命 es 为爱好者以及希望进行实验的人们提供表达、可见性和相遇的空间。<br><br>我们希望让艺术家能够接触到观众、文化领域的专业人士，同时也与其他艺术家进行交流。<br><br>多学科的 NOCT 希望触及许多艺术领域 and 媒介：传统与数字绘画、传统与数字雕塑、摄影、2D 与 3D 动画、缝纫、陶艺、诗歌等。<br><br>这一切都通过主题展览和每月重点展示的不同艺术家来实现。<br><br>因此，NOCT 是：",
+                fact1: "每年主题展览数", fact2: "每月艺术家橱窗数",
+                histTitle: "我们的历史",
+                histText: "画廊诞生于艺术家们对无人给予首个机会的厌倦。<br><br>劳伦斯以其艺名“TIRED”与另一位拥有相同愿景的艺术家共同创立了 Ecliipse 协会。她们共同组织了主题展览，主要聚焦于心理和人类主题。<br><br>Ecliipse 与 NOCT 共享相同的价值观：人人皆可接触艺术、提供首个机会的重要性、对所有只要 es 人类创作的艺术媒介的开放性，以及分享和社区。<br><br>由于在所在的城市缺乏展览场地，协会暂停后，劳伦斯很快感受到了创作和艺术活动的缺乏。就在那时，她决定推出 NOCT，其长远目标 es 开设自己的实体画廊。",
+                expTitle: "在 NOCT 展览",
+                expText: "在 NOCT，我们相信每个人都值得拥有一个展示自己世界的机会。<br><br>要参与其中，只需向我们发送作品集或您作品的链接即可。<br><br>无论您的经验、知名度或背景如何：只要您想分享您的艺术并尊重我们的空间和社区，您在我们这里就有一席之地。欢迎所有水平、风格和艺术媒介！",
+                btnPort: "发送我的作品集"
+            },
+            ru: {
+                theme: "ТЕМА", langue: "ЯЗЫК", connexion: "ВХОД", profil: "ПРОФИЛЬ", deconnexion: "Выйти", modalTitle: "Вход",
+                title: "Что такое NOCT?", objTitle: "Наши цели",
+                objText: "NOCT — это художественная галерея, в настоящее время виртуальная, миссия которой — предоставить пространство для самовыражения, видимости и встреч как энтузиастам, так и тем, кто желает экспериментировать.<br><br>Мы хотим позволить художникам встречаться с публикой, профессионалами в сфере культуры, а также общаться с другими создателями.<br><br>Многодисциплинарная галерея NOCT стремится охватить множество художественных областей и направлений: традиционную и цифровую живопись, традиционную и цифровую скульптуру, фотографию, 2D и 3D анимацию, шитье, гончарное дело, поэзию и т. д.<br><br>Все это через тематические выставки и знакомство с новыми художниками каждый месяц.<br><br>Итак, NOCT — это:",
+                fact1: "Тематические выставки в год", fact2: "Витрина художника в месяц",
+                histTitle: "Наша история",
+                histText: "Галерея родилась из усталости художников, которым никто не давал первого шанса.<br><br>Под своим творческим псевдонимом «TIRED» Лоранс основала ассоциацию Ecliipse вместе с другой художницей, разделяющей те же взгляды. Вместе они организовывали тематические выставки, в основном посвященные психологическим и человеческим темам.<br><br>Ecliipse разделяла те же ценности, что и NOCT: доступ к искусству для всех, важность предоставления первой возможности, открытость для любых художественных носителей, если они созданы человеком, а также обмен опытом и сообщество.<br><br>После того как деятельность ассоциации была приостановлена из-за отсутствия выставочных залов в их городе, Лоранс вскоре почувствовала нехватку творчества и художественной активности. Именно тогда она решила запустить NOCT с долгосрочной целью открыть собственную физическую галерею.",
+                expTitle: "Выставляться в NOCT",
+                expText: "В NOCT мы считаем, что каждый заслуживает шанс показать свою вселенную.<br><br>Чтобы принять участие, просто отправьте нам портфолио или ссылку на ваши работы.<br><br>Независимо от вашего опыта, известности или происхождения: если у вас есть желание делиться своим искусством и уважать наше пространство и сообщество, вам рады у нас. Приветствуются все уровни, стили и художественные направления!",
+                btnPort: "Отправить мое портфолио"
+            },
+            ar: {
+                theme: "المظهر", langue: "اللغة", connexion: "تسجيل الدخول", profil: "الملف الشخصي", deconnexion: "تسجيل الخروج", modalTitle: "تسجيل الدخول",
+                title: "ما هو NOCT؟", objTitle: "أهدافنا",
+                objText: "NOCT هو معرض فني، افتراضي حاليًا، مهمته توفير مساحة للتعبير والرؤية واللقاء للمتحمسين وكذلك أولئك الذين يرغبون في التجريب.<br><br>نريد تمكين الفنانين من لقاء الجمهور والمتخصصين في عالم الثقافة، وكذلك تبادل الأفكار مع فنانين آخرين.<br><br>يهدف معرض NOCT متعدد التخصصات إلى لمس العديد de المجالات والوسائط الفنية: الرسم التقليدي والرقمي، النحت التقليدي والرقمي، التصوير الفوتوغرافي، الرسوم المتحركة ثنائية وثلاثية الأبعاد، الخياطة، الفخار، الشعر، إلخ.<br><br>كل ذلك من خلال معارض موضوعية وفنانين مختلفين يتم تسليط الضوء عليهم كل شهر.<br><br>بالتالي، فإن NOCT هو:",
+                fact1: "معارض موضوعية في السنة", fact2: "واجهة فنان كل شهر",
+                histTitle: "تاريخنا",
+                histText: "وُلد المعرض من استياء الفنانين الذين لم يمنحهم أحد فرصة أولى.<br><br>تحت اسمها الفني 'TIRED'، شاركت لورانس في تأسيس جمعية Ecliipse مع فنانة أخرى تشاركها نفس الرؤى. معًا، نظموا معارض موضوعية ركزت بشكل أساسي على المواضيع النفسية والإنسانية.<br><br>شارك ت جمعية Ecliipse نفس قيم NOCT: إمكانية الوصول إلى الفن للجميع، أهمية تقديم الفرصة الأولى، الانفتاح على جميع الوسائط الفنية طالما أنها من صنع الإنسان، بالإضافة إلى المشاركة والمجتمع.<br><br>بعد توقف الجمعية مؤقتًا بسبب عدم وجود قاعة للعرض في مدينتهم، شعرت لورانس بسرعة بنقص في الإبداع والنشاط الفني. عندها قررت إطلاق NOCT، مع طموح، على المدى الطويل، لفتح معرضها المادي الخاص.",
+                expTitle: "العرض في NOCT",
+                expText: "في NOCT، نؤمن أن الجميع يستحق فرصة لعرض عالمه الفني.<br><br>للمشاركة، ما عليك سوى إرسال ملف أعمالك أو رابط لإبداعاتك.<br><br>بغض النظر عن خبرتك أو شعبيتك أو خلفيتك: إذا كانت لديك الرغبة في مشاركة فنك واحترام مساحتنا ومجتمعنا، فلك مكان بيننا. جميع المستويات والأساليب والوسائط الفنية مرحب بها!",
+                btnPort: "إرسال ملف أعمالي"
+            },
+            ja: {
+                theme: "テーマ", langue: "言語", connexion: "ログイン", profil: "プロフィール", deconnexion: "ログアウト", modalTitle: "ログイン",
+                title: "NOCTとは？", objTitle: "私たちの目的",
+                objText: "NOCTは、現在はバーチャルなアートギャラリーであり、愛好家や実験してみたい人々に表現、認知、还原して出会いの場を提供することを使命としています。<br><br>アーティストが観客や文化界の専門家と出会い、また他のアーティストと交流できる環境を作りたいと考えています。<br><br>多角的なアプローチを持つNOCTは、伝統的・デジタル絵画、伝統的・デジタル彫刻、写真、2D・3Dアニメーション、裁縫、陶芸、詩など、多くの芸術分野や媒体を扱います。<br><br>これらはすべて、毎月ハイライトされるテーマ別の展覧会や異なるアーティストを通じて行われます。<br><br>したがって、NOCTは以下を意味します：",
+                fact1: "年間のテーマ展覧会数", fact2: "月間のアーティスト紹介数",
+                histTitle: "私たちの歴史",
+                histText: "このギャラリーは、誰からも最初のチャンスを与えられなかったアーティストたちの不満から生まれました。<br><br>ローレンスは、アーティスト名「TIRED」として、同じビジョンを持つ別のアーティストとともにEcliipse協会を共同設立しました。彼女たちは主に心理的および人間的なテーマに焦点を当てたテーマ展を企画しました。<br><br>EcliipseはNOCTと同じ価値観を共有していました。すべての人へのアートへのアクセス、最初の機会を提供することの重要性、人間によって作成されたものである限りすべての芸術媒体への開放性、そして共有とコミュニティです。<br><br>街での展示会場不足を理由に協会が休止した後、ローレンスはすぐに創作や芸術活動の不足を感じました。そこで彼女は、最終的に独自の物理的なギャラリーを開くという野望を持ってNOCTを立ち上げることにしました。",
+                expTitle: "NOCTで展示する",
+                expText: "NOCTでは、誰もが自分の世界を展示するチャンスを持つに値すると信じています。<br><br>参加するには、ポートフォリオまたは作品へのリンクをお送りいただくだけです。<br><br>経験、知名度、経歴は関係ありません。あなたのアートを共有し、私たちのスペースとコミュニティを尊重したいという気持ちがあれば、ここにあなたの場所があります。すべてのレベル、スタイル、芸術媒体を歓迎します！",
+                btnPort: "ポートフォリオを送る"
+            },
+            pt: {
+                theme: "TEMA", langue: "IDIOMA", connexion: "CONEXÃO", profil: "PERFIL", deconnexion: "Sair", modalTitle: "Entrar",
+                title: "O que é a NOCT?", objTitle: "Nossos objetivos",
+                objText: "A NOCT é uma galeria de arte, atualmente virtual, com a missão de oferecer um espaço de expressão, visibilidade e encontro para entusiastas e para quem deseja experimentar.<br><br>Queremos permitir que os artistas encontrem um público, profissionais do mundo da cultura, e também troquem experiências com outros artistas.<br><br>Multidisciplinar, a NOCT deseja abranger diversas áreas e suportes artísticos: pintura tradicional e digital, escultura tradicional e digital, fotografia, animação 2D e 3D, costura, cerâmica, poesia, etc.<br><br>Tudo isso por meio de exposições temáticas e diferentes artistas destacados a cada mês.<br><br>A NOCT é, portanto:",
+                fact1: "Exposições temáticas por ano", fact2: "Vitrine de artista por mês",
+                histTitle: "Nossa História",
+                histText: "A galeria nasceu do cansaço de artistas a quem ninguém dava uma primeira oportunidade.<br><br>Com o seu nome artístico 'TIRED', Laurence cofundou a associação Ecliipse com outra artista que partilhava das mesmas visões. Juntas, organizaram exposições temáticas, focadas principalmente em temas psicológicos e humanos.<br><br>A Ecliipse partilhava dos mesmos valores da NOCT: acesso à arte para todos, a importância de oferecer uma primeira oportunidade, a abertura a todos os suportes artísticos desde que criados por humanos, além da partilha e da comunidade.<br><br>Após uma pausa na associação por falta de salas para expor na sua cidade, Laurence sentiu rapidamente falta da criação e da atividade artística. Foi então que decidiu lançar a NOCT, com a ambição de, a longo prazo, abrir a sua própria galeria física.",
+                expTitle: "Expor na NOCT",
+                expText: "Na NOCT, acreditamos que todos merecem uma oportunidade de expor o seu universo.<br><br>Para participar, basta enviar-nos um portfólio ou um link para as suas criações.<br><br>Não importa a sua experiência, visibilidade ou percurso: se tem vontade de partilhar a sua arte e respeitar o nosso espaço e a nossa comunidade, o seu lugar é connosco. Todos os níveis, styles e suportes artísticos são bem-vindos!",
+                btnPort: "Enviar meu portfólio"
+            },
+            de: {
+                theme: "THEME", langue: "SPRACHE", connexion: "LOGIN", profil: "PROFIL", deconnexion: "Abmelden", modalTitle: "Anmelden",
+                title: "Was ist NOCT?", objTitle: "Unsere Ziele",
+                objText: "NOCT ist eine derzeit virtuelle Kunstgalerie, deren Mission es ist, sowohl Kunstbegeisterten als auch Experimentierfreudigen einen Raum für Ausdruck, Sichtbarkeit und Begegnung zu bieten.<br><br>Wir möchten es Künstlern ermöglichen, ein Publikum und Fachleute aus der Kulturwelt zu treffen, aber auch sich mit anderen Künstlern auszutauschen.<br><br>Als multidisziplinäre Galerie möchte NOCT viele künstlerische Bereiche und Medien ansprechen: traditionelle und digitale Malerei, traditionelle und digitale Skulptur, Fotografie, 2D- und 3D-Animation, Nähen, Töpferei, Poesie usw.<br><br>All dies durch Themenausstellungen und monatlich wechselnde Künstler im Rampenlicht.<br><br>NOCT ist also:",
+                fact1: "Themenausstellungen pro Jahr", fact2: "Künstlerschaufenster pro Monat",
+                histTitle: "Unsere Geschichte",
+                histText: "Die Galerie entstand aus der Frustration von Künstlern, denen niemand eine erste Chance gab.<br><br>Unter ihrem Künstlernamen „TIRED“ gründete Laurence zusammen mit einer anderen Künstlerin, die dieselben Visionen teilte, den Verein Ecliipse. Gemeinsam organisierten sie Themenausstellungen, die sich hauptsächlich mit psychologischen und menschlichen Themen befassten.<br><br>Ecliipse teilte die gleichen Werte wie NOCT: Zugang zur Kunst für alle, die Wichtigkeit, eine erste Chance zu bieten, Offenheit für alle künstlerischen Medien, solange sie von Menschen geschaffen wurden, sowie Teilen und Gemeinschaft.<br><br>Nach einer Pause des Vereins mangels Ausstellungsräumen in ihrer Stadt verspürte Laurence schnell einen Mangel an Kreation und künstlerischer Aktivität. Da beschloss sie, NOCT ins Leben zu rufen, mit dem langfristigen Ziel, eine eigene physische Galerie zu eröffnen.",
+                expTitle: "Bei NOCT ausstellen",
+                expText: "Wir bei NOCT glauben, dass jeder eine Chance verdient, sein Universum zu präsentieren.<br><br>Um teilzunehmen, senden Sie uns einfach ein Portfolio oder einen Link zu Ihren Kreationen.<br><br>Egal wie viel Erfahrung, Sichtbarkeit oder Hintergrund Sie haben: Wenn Sie Ihre Kunst teilen und unseren Raum sowie unsere Gemeinschaft respektieren möchten, haben Sie Ihren Platz bei uns. Alle Niveaus, Stile und künstlerischen Medien sind willkommen!",
+                btnPort: "Mein Portfolio senden"
+            },
+            es: {
+                theme: "TEMA", langue: "IDIOMA", connexion: "CONEXIÓN", profil: "PERFIL", deconnexion: "Cerrar sesión", modalTitle: "Conectarse",
+                title: "¿Qué es NOCT?", objTitle: "Nos objetivos",
+                objText: "NOCT es una galería de arte, actualmente virtual, cuya misión es ofrecer un espacio de expresión, visibilidad y encuentro tanto a entusiastas como a aquellos que deseen experimentar.<br><br>Queremos permitir que los artistas se encuentren con un público, con profesionales del mundo de la cultura, pero también que intercambien con otros creadores.<br><br>Multidisciplinar, NOCT desea abarcar numerosos campos y soportes artísticos: pintura tradicional y digital, escultura tradicional y digital, fotografía, animación 2D y 3D, costura, alfarería, poesía, etc.<br><br>Todo ello a través de exposiciones temáticas y diferentes artistas destacados cada mes.<br><br>NOCT es, por lo tanto:",
+                fact1: "Exposiciones temáticas por año", fact2: "Escaparate de artista al mes",
+                histTitle: "Nuestra Historia",
+                histText: "La galería nació del hartazgo de artistas a quem nadie daba una primera oportunidad.<br><br>Con su nombre artístico 'TIRED', Laurence cofundó la asociación Ecliipse con otra artista que compartía sus mismas visiones. Juntas, organizaron exposiciones temáticas, principalmente orientadas hacia temas psicológicos y humanos.<br><br>Ecliipse compartía los mismos valores que NOCT: acceso al arte para todos, la importancia de ofrecer una primera oportunidad, la apertura a todos los soportes artísticos siempre que sean creados por humanos, así como el compartir y la comunidad.<br><br>Tras una pausa de la asociación por falta de salas para exponer en su ciudad, Laurence sintió rápidamente una falta de creación y actividad artística. Fue entonces cuando decidió lanzar NOCT, con la ambición, a largo plazo, de abrir su propia galería física.",
+                expTitle: "Exponer en NOCT",
+                expText: "En NOCT, creemos que cada persona merece una oportunidad de exponer su universo.<br><br>Para participar, solo tiene que enviarnos un portafolio o un enlace a sus creaciones.<br><br>No importa su experiencia, su visibilidad o su trayectoria: si tiene ganas de compartir su arte y de respetar nuestro espacio y nuestra comunidad, tiene un lugar con nosotros. ¡Todos los niveles, estilos y soportes artísticos son bienvenidos!",
+                btnPort: "Enviar mi portafolio"
+            },
+            ko: {
+                theme: "테마", langue: "언어", connexion: "로그인", profil: "프로필", deconnexion: "로그아웃", modalTitle: "로그인",
+                title: "NOCT란 무엇인가요?", objTitle: "우리의 목표",
+                objText: "NOCT는 현재 가상으로 운영되는 아트 갤러리로, 예술 애호가들과 실험을 원하는 모든 이들에게 표현과 가시성, 만남의 공간을 제공하는 것을 미션으로 합니다.<br><br>우리는 작가들이 대중 및 문화계 전문가들과 만나고, 다른 작가들과도 교류할 수 있도록 돕고자 합니다.<br><br>다학제적인 NOCT는 전통 및 디지털 회화, 전통 및 디지털 조각, 사진, 2D 및 3D 애니메이션, 재봉, 도예, 시 등 다양한 예술 분야와 매체를 아우르고자 합니다.<br><br>이 모든 것은 매달 강조되는 테마 전시회와 다양한 작가들을 통해 이루어집니다.<br><br>따라서 NOCT는 다음과 같습니다:",
+                fact1: "연간 테마 전시회 수", fact2: "월간 아티스트 쇼케이스 수",
+                histTitle: "우리의 역사",
+                histText: "이 갤러리는 아무도 첫 기회를 주지 않는 것에 지친 작가들의 마음에서 탄생했습니다.<br><br>로랑스는 자신의 작가명 'TIRED'로 같은 비전을 공유하는 다른 작가와 함께 Ecliipse 협회를 공동 설립했습니다. 그들은 주로 심리적이고 인간적인 주제를 다루는 테마 전시를 기획했습니다.<br><br>Ecliipse는 NOCT와 같은 가치를 공유했습니다. 모두를 위한 예술 접근성, 첫 기회 제공의 중요성, 인간이 창작한 것이라면 모든 예술 매체에 대한 개방성, 그리고 공유와 커뮤니티였습니다.<br><br>지역 내 전시 공간 부족으로 협회 활동이 중단된 후, 로랑스는 곧 창작和 예술 활동의 부족을 느꼈습니다. 그리하여 그녀는 향후 자신만의 오프라인 갤러리를 열겠다는 야망을 품고 NOCT를 시작하기로 결심했습니다.",
+                expTitle: "NOCT에서 전시하기",
+                expText: "NOCT에서는 누구나 자신의 세계를 전시할 기회를 가질 자격이 있다고 믿습니다.<br><br>참여하려면 포트폴리오나 작품 링크를 보내주시기만 하면 됩니다.<br><br>경력, 인지도, 배경에 상관없이 자신의 예술을 공유하고 우리의 공간과 커뮤니티를 존중하고자 하는 마음만 있다면 당신의 자리는 여기에 있습니다. 모든 레벨, 스타일, 예술 매체를 환영합니다!",
+                btnPort: "내 포트폴리오 보내기"
+            },
+            th: {
+                theme: "ธีม", langue: "ภาษา", connexion: "เข้าสู่ระบบ", profil: "โปรไฟล์", deconnexion: "ออกจากระบบ", modalTitle: "เข้าสู่ระบบ",
+                title: "NOCT คืออะไร?", objTitle: "เป้าหมายของเรา",
+                objText: "NOCT คือแกลเลอรีศิลปะในรูปแบบเสมือนจริงในปัจจุบัน โดยมีพันธกิจในการมอบพื้นที่แห่งการแสดงออก การสร้างการรับรู้ และการพบปะสำหรับผู้ที่หลงใหลในศิลปะรวมถึงผู้ที่ต้องการทดลองสิ่งใหม่ๆ<br><br>เราต้องการช่วยให้ศิลปินได้พบกับผู้ชม ผู้เชี่ยวชาญในโลกวัฒนธรรม และแลกเปลี่ยนความเห็นกับศิลปินคนอื่นๆ<br><br>ด้วยความหลากหลายสาขา NOCT ต้องการเข้าถึงศิลปะในหลายแขนงและสื่อ: ภาพวาดดั้งเดิมและดิจิทัล, ประติมากรรมดั้งเดิมและดิจิทัล, การถ่ายภาพ, แอนิเมชัน 2D และ 3D, การเย็บปักถักร้อย, เครื่องปั้นดินเผา, บทกวี เป็นต้น<br><br>ทั้งหมดนี้ผ่านนิทรรศการตามธีมและศิลปินที่แตกต่างกันซึ่งจะถูกนำเสนอในแต่ละเดือน<br><br>ดังนั้น NOCT คือ:",
+                fact1: "นิทรรศการตามธีมต่อปี", fact2: "การนำเสนอศิลปินต่อเดือน",
+                histTitle: "ประวัติของเรา",
+                histText: "แกลเลอรีนี้เกิดขึ้นจากความอัดอั้นของศิลปินที่ไม่เคยได้รับโอกาสแรกจากใครเลย<br><br>ลอเรนซ์ในชื่อศิลปิน 'TIRED' ได้ร่วมก่อตั้งสมาคม Ecliipse กับศิลปินอีกคนที่มีวิสัยทัศน์เดียวกัน พวกเขาร่วมกันจัดนิทรรศการตามธีม โดยเน้นไปที่หัวข้อทางจิตวิทยาและมนุษย์เป็นหลัก<br><br>Ecliipse มีค่านิยมเดียวกับ NOCT: ศิลปะที่ทุกคนเข้าถึงได้, ความสำคัญของการมอบโอกาสแรก, การเปิดรับทุกสื่อศิลปะตราบใดที่สร้างสรรค์โดยมนุษย์ ตลอดจนการแบ่งปันและชุมชน<br><br>หลังจากสมาคมต้องหยุดพักไปเนื่องจากขาดสถานที่จัดแสดงในเมือง ลอเรนซ์ก็รู้สึกขาดหายการสร้างสรรค์และกิจกรรมทางศิลปะอย่างรวดเร็ว นั่นคือตอนที่เธอตัดสินใจเปิดตัว NOCT โดยมีความทะเยอทะยานที่จะเปิดแกลเลอรีจริงของตัวเองในระยะยาว",
+                expTitle: "จัดแสดงกับ NOCT",
+                expText: "ที่ NOCT เราเชื่อว่าทุกคนสมควรได้รับโอกาสในการแสดงโลกของตนเอง<br><br>หากต้องการเข้าร่วม เพียงส่งพอร์ตโฟลิโอหรือลิงก์ผลงานของคุณมาให้เรา<br><br>ไม่ว่าคุณจะมีประสบการณ์ ชื่อเสียง หรือภูมิหลังอย่างไร: ถ้าคุณต้องการแบ่งปันศิลปะของคุณและเคารพพื้นที่และชุมชนของเรา คุณก็มีที่สำหรับเรา ยินดีต้อนรับทุกระดับ สไตล์ และสื่อศิลปะ!",
+                btnPort: "ส่งพอร์ตโฟลิโอของฉัน"
+            },
+            vi: {
+                theme: "GIAO DIỆN", langue: "NGÔN NGỮ", connexion: "ĐĂNG NHẬP", profil: "HỒ SƠ", deconnexion: "Đăng xuất", modalTitle: "Đăng nhập",
+                title: "NOCT là gì?", objTitle: "Mục tiêu của chúng tôi",
+                objText: "NOCT là một triển lãm nghệ thuật, hiện tại là ảo, với sứ mệnh mang lại không gian thể hiện, sự hiển thị và gặp gỡ cho những người đam mê cũng như những ai mong muốn thử nghiệm.<br><br>Chúng tôi muốn cho phép các nghệ sĩ gặp gỡ công chúng, các chuyên gia trong thế giới văn hóa, nhưng cũng để trao đổi với các nghệ sĩ khác.<br><br>Đa ngành, NOCT mong muốn chạm đến nhiều lĩnh vực và chất liệu nghệ thuật: hội họa truyền thống và kỹ thuật số, điêu khắc truyền thống và kỹ thuật số, nhiếp ảnh, hoạt hình 2D và 3D, may mặc, gốm sứ, thơ ca, v.v.<br><br>Tất cả thông qua các triển lãm theo chủ đề và các nghệ sĩ khác nhau được làm nổi bật mỗi tháng.<br><br>Vì vậy, NOCT là:",
+                fact1: "Triển lãm theo chủ đề mỗi năm", fact2: "Không gian nghệ sĩ mỗi tháng",
+                histTitle: "Lịch sử của chúng tôi",
+                histText: "Triển lãm ra đời từ sự mệt mỏi của các nghệ sĩ khi không ai trao cho họ cơ hội đầu tiên.<br><br>With nghệ danh 'TIRED', Laurence đồng sáng lập hiệp hội Ecliipse với một nghệ sĩ khác chia sẻ cùng tầm nhìn. Cùng nhau, họ tổ chức các triển lãm theo chủ đề, chủ yếu xoay quanh các chủ đề tâm lý và con người.<br><br>Ecliipse chia sẻ cùng những giá trị với NOCT: tiếp cận nghệ thuật cho tất cả mọi người, tầm quan trọng của việc trao cơ hội đầu tiên, cởi mở với mọi chất liệu nghệ thuật miễn là do con người tạo ra, cũng như sự chia sẻ và cộng đồng.<br><br>Sau một thời gian tạm dừng hiệp hội vì thiếu phòng triển lãm trong thành phố của họ, Laurence nhanh chóng cảm thấy thiếu vắng sự sáng tạo và hoạt động nghệ thuật. Đó là lúc cô quyết định thành lập NOCT, với tham vọng lâu dài là mở triển lãm vật lý của riêng mình.",
+                expTitle: "Triển lãm tại NOCT",
+                expText: "Tại NOCT, chúng tôi tin rằng mọi người đều xứng đáng có cơ hội triển lãm thế giới của riêng mình.<br><br>Để tham gia, bạn chỉ cần gửi cho chúng tôi một danh mục tác phẩm (portfolio) hoặc một liên kết đến các sáng tạo của bạn.<br><br>Bất kể kinh nghiệm, mức độ hiển thị hay xuất phát điểm của bạn là gì: nếu bạn có mong muốn chia sẻ nghệ thuật của mình và tôn trọng không gian cũng như cộng đồng của chúng tôi, bạn có chỗ đứng ở đây. Tất cả các cấp độ, phong cách và chất liệu nghệ thuật đều được chào đón!",
+                btnPort: "Gửi portfolio của tôi"
+            }
+        };
+
+        // Connexion, thème et menu utilisateur : voir js/noct-shared.js
+        function changeLanguage(lang) {
+            if (!translations[lang]) return;
+            currentLang = lang;
+            localStorage.setItem('siteLang', lang);
+
+            const t = translations[lang];
+            document.getElementById('txt-theme').textContent = t.theme;
+            document.getElementById('txt-langue').textContent = t.langue;
+            document.getElementById('modal-login-title').textContent = t.modalTitle;
+            
+            document.getElementById('about-main-title').textContent = t.title;
+            document.getElementById('title-objectifs').textContent = t.objTitle;
+            document.getElementById('p-objectifs').innerHTML = t.objText;
+            document.getElementById('lbl-fact-1').textContent = t.fact1;
+            document.getElementById('lbl-fact-2').textContent = t.fact2;
+            
+            document.getElementById('title-histoire').textContent = t.histTitle;
+            document.getElementById('p-histoire').innerHTML = t.histText;
+            
+            document.getElementById('title-exposer').textContent = t.expTitle;
+            document.getElementById('p-exposer').innerHTML = t.expText;
+            document.getElementById('btn-portfolio').textContent = t.btnPort;
+
+            checkLoginStatus();
+        }
+
+        function initLanguage() {
+            const savedLang = localStorage.getItem('siteLang');
+            const browserLang = navigator.language.slice(0, 2);
+            if (savedLang && translations[savedLang]) {
+                changeLanguage(savedLang);
+            } else if (translations[browserLang]) {
+                changeLanguage(browserLang);
+            } else {
+                changeLanguage('fr');
+            }
+        }
+
+        window.addEventListener('load', () => {
+            applyPersistentTheme();
+            initLanguage();
+            checkLoginStatus();
+        });
+    </script>
+</body>
+</html>
