@@ -153,7 +153,6 @@
     <header>
         <div class="header-left">
             <div class="header-item" onclick="toggleTheme()">
-                <span id="txt-theme">THEME</span> 
                 <img src="img/theme_black.png" id="theme-icon" class="icon-header">
             </div>
             <div class="search-mini-wrapper">
@@ -166,7 +165,6 @@
         </div>
         <div class="header-right">
             <div class="header-item">
-                <span id="txt-langue">LANGUE</span> 
                 <img src="img/languages_black.png" id="lang-icon" class="icon-header">
                 <ul class="dropdown">
                     <li onclick="changeLanguage('en')">English</li>
@@ -292,8 +290,7 @@
     <footer>
         <div>&copy; 2026 NOCT GALERIE</div>
         <div class="footer-links">
-            <a href="mailto:contact@noctgalerie.com">Contact</a>
-            <a href="rules.html">Règlement Intérieur</a>
+            <a href="contact.html">Contact</a>
         </div>
     </footer>
 
@@ -373,8 +370,6 @@
             localStorage.setItem('siteLang', lang);
             const t = trans[lang] || trans['en'];
 
-            document.getElementById('txt-theme').textContent = t.theme;
-            document.getElementById('txt-langue').textContent = t.langue;
             document.getElementById('search-input').placeholder = t.chercher;
             
             document.getElementById('expo-main-subtitle').textContent = t.descTheme;
@@ -465,8 +460,52 @@
             let nextIdx = currentArtistIdx + direction;
             if (nextIdx < 0) nextIdx = artistsData.length - 1;
             if (nextIdx >= artistsData.length) nextIdx = 0;
-            renderArtist(nextIdx);
+
+            const view = document.getElementById('artist-view');
+            view.style.transition = 'opacity 0.2s ease';
+            view.style.opacity = '0';
+            setTimeout(() => {
+                renderArtist(nextIdx);
+                view.style.opacity = '1';
+            }, 200);
         }
+
+        /* NAVIGATION PAR SCROLL / SWIPE (façon réseaux sociaux) : une fois arrivé en haut ou en bas
+           du contenu de l'artiste affiché, continuer à faire défiler fait passer au suivant/précédent. */
+        let scrollNavLock = false;
+        function isNearBottom() {
+            return (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 40);
+        }
+        function isNearTop() {
+            return window.scrollY <= 10;
+        }
+        function canScrollNavigate() {
+            if (document.getElementById('artist-view').style.display === 'none') return false;
+            if (document.getElementById('lightbox').style.display === 'grid') return false;
+            return !scrollNavLock;
+        }
+        function scrollNavigate(direction) {
+            scrollNavLock = true;
+            navigateArtist(direction);
+            window.scrollTo({ top: 0, behavior: 'instant' });
+            setTimeout(() => { scrollNavLock = false; }, 700);
+        }
+        function handleArtistWheelScroll(e) {
+            if (!canScrollNavigate()) return;
+            if (e.deltaY > 30 && isNearBottom()) scrollNavigate(1);
+            else if (e.deltaY < -30 && isNearTop()) scrollNavigate(-1);
+        }
+        let artistTouchStartY = 0;
+        function handleArtistTouchStart(e) { artistTouchStartY = e.touches[0].clientY; }
+        function handleArtistTouchEnd(e) {
+            if (!canScrollNavigate()) return;
+            const delta = artistTouchStartY - e.changedTouches[0].clientY;
+            if (delta > 60 && isNearBottom()) scrollNavigate(1);
+            else if (delta < -60 && isNearTop()) scrollNavigate(-1);
+        }
+        window.addEventListener('wheel', handleArtistWheelScroll, { passive: true });
+        window.addEventListener('touchstart', handleArtistTouchStart, { passive: true });
+        window.addEventListener('touchend', handleArtistTouchEnd, { passive: true });
 
         function toggleMainView() {
             const aView = document.getElementById('artist-view');

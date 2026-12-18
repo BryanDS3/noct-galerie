@@ -143,7 +143,6 @@
     <header>
         <div class="header-left">
             <div class="header-item" onclick="toggleTheme()">
-                <span id="txt-theme">THEME</span> 
                 <img src="img/theme_black.png" id="theme-icon" class="icon-header">
             </div>
         </div>
@@ -156,7 +155,6 @@
 
         <div class="header-right">
             <div class="header-item">
-                <span id="txt-langue">LANGUE</span> 
                 <img src="img/languages_black.png" id="lang-icon" class="icon-header">
                 <ul class="dropdown">
                     <li onclick="changeLanguage('en')">English</li>
@@ -196,8 +194,7 @@
       <footer>
         <div>&copy; 2026 NOCT GALERIE</div>
         <div class="footer-links">
-            <a href="mailto:contact@noct.com">Contact</a>
-            <a href="rules.html">Règlement Intérieur</a>
+            <a href="contact.html">Contact</a>
         </div>
     </footer>
 
@@ -349,8 +346,6 @@
             localStorage.setItem('siteLang', lang);
 
             const t = translations[lang];
-            document.getElementById('txt-theme').textContent = t.theme;
-            document.getElementById('txt-langue').textContent = t.langue;
             document.getElementById('modal-login-title').textContent = t.modalTitle;
 
             // Page en attente de contenu (maquette à venir) : pas de bloc de contenu à traduire pour l'instant

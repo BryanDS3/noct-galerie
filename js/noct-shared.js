@@ -64,7 +64,6 @@ function checkLoginStatus() {
     } else {
         authBlock.className = "header-item";
         authBlock.innerHTML = `
-            <span>${noctLabel('connexion')}</span>
             <img src="img/login_${suffix}.png" id="login-icon" class="icon-header">
         `;
         authBlock.onclick = openAuthModal;

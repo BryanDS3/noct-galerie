@@ -29,7 +29,18 @@
         .ui-wrapper { position: relative; z-index: 10; height: 100vh; display: flex; flex-direction: column; }
 
         header { display: flex; justify-content: space-between; padding: 30px 50px; }
+        .header-left-group { display: flex; align-items: center; gap: 30px; }
         .header-right-group { display: flex; gap: 40px; }
+
+        .search-mini-wrapper { position: relative; display: flex; align-items: center; cursor: pointer; }
+        .search-mini-icon { position: absolute; left: 14px; width: 16px; opacity: 0.8; pointer-events: none; }
+        .search-mini-bar {
+            background: rgba(128, 128, 128, 0.12);
+            border: 1px solid var(--accent-grey); border-radius: 20px;
+            padding: 8px 14px 8px 38px; width: 200px; color: var(--text-color); outline: none;
+            font-size: 0.85rem;
+            font-family: 'LouisGeorgeCafe', sans-serif; cursor: pointer;
+        }
 
         .header-item {
             cursor: pointer;
@@ -291,22 +302,22 @@
         @media (max-width: 600px) {
             header { padding: 15px 20px; }
             .header-item { font-size: 0.65rem; gap: 6px; }
+            .header-left-group { gap: 12px; }
             .header-right-group { gap: 16px; }
             .icon-header { width: 18px !important; }
+
+            .search-mini-bar { width: 120px; font-size: 0.75rem; padding: 6px 10px 6px 30px; }
+            .search-mini-icon { width: 14px; left: 10px; }
 
             .content { margin-top: -40px; padding: 0 20px; box-sizing: border-box; }
             #main-logo { width: 160px; }
             .tagline { font-size: 1.4rem; letter-spacing: 3px; margin-bottom: 25px; text-align: center; }
 
-            .search-wrapper { width: 100%; margin-bottom: 35px; }
-            .search-bar { width: 100%; box-sizing: border-box; font-size: 1rem; padding: 14px 16px 14px 55px; }
-            #search-icon { width: 20px; left: 18px; }
-
             .nav-group { flex-direction: column; gap: 14px; width: 100%; }
             .nav-link { font-size: 1rem; padding: 12px 20px; text-align: center; }
 
             .gallery-section { padding: 70px 20px 0 20px; }
-            .mosaic-grid { grid-template-columns: 1fr; gap: 20px; margin: 30px auto; }
+            .mosaic-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 30px auto; }
 
             footer { flex-direction: column; gap: 15px; text-align: center; padding: 30px 20px; margin-top: 50px; }
             .footer-links { gap: 20px; }
@@ -333,13 +344,17 @@
 
     <div class="ui-wrapper">
         <header>
-            <div class="header-item" onclick="toggleTheme()">
-                <span data-key="theme">THEME</span> 
-                <img src="img/theme_black.png" id="theme-icon" class="icon-header">
+            <div class="header-left-group">
+                <div class="header-item" onclick="toggleTheme()">
+                    <img src="img/theme_black.png" id="theme-icon" class="icon-header">
+                </div>
+                <div class="search-mini-wrapper" onclick="openSearchOverlay()">
+                    <img src="img/lens_black.png" id="search-icon" class="search-mini-icon">
+                    <input type="text" class="search-mini-bar" id="search-input" placeholder="Chercher..." readonly>
+                </div>
             </div>
             <div class="header-right-group">
                 <div class="header-item">
-                    <span data-key="langue">LANGUE</span> 
                     <img src="img/languages_black.png" id="lang-icon" class="icon-header">
                     <ul class="dropdown">
                         <li onclick="changeLanguage('en')">English</li>
@@ -364,15 +379,10 @@
         <div class="content">
             <img src="img/logo_black.png" alt="NOCT" id="main-logo">
             <div class="tagline">NOCT <span data-key="galerie">GALERIE</span></div>
-             
-            <div class="search-wrapper" onclick="openSearchOverlay()">
-                <img src="img/lens_black.png" id="search-icon">
-                <input type="text" class="search-bar" id="search-input" placeholder="Chercher..." readonly>
-            </div>
 
             <nav class="nav-group">
-                <a href="#" class="nav-link" data-key="archives">Archives</a>
                 <a href="expo.html" class="nav-link" data-key="expo">Exposition en cours</a>
+                <a href="#" class="nav-link" data-key="archives">Archives</a>
                 <a href="about.html" class="nav-link" data-key="apropos">A PROPOS</a>
             </nav>
         </div>
@@ -490,8 +500,7 @@
     <footer>
         <div>&copy; 2026 NOCT GALERIE</div>
         <div class="footer-links">
-            <a href="mailto:contact@noct.com">Contact</a>
-            <a href="rules.html">Règlement Intérieur</a>
+            <a href="contact.html">Contact</a>
         </div>
     </footer>
 

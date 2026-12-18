@@ -143,7 +143,6 @@
     <header>
         <div class="header-left">
             <div class="header-item" onclick="toggleTheme()">
-                <span id="txt-theme">THEME</span> 
                 <img src="img/theme_black.png" id="theme-icon" class="icon-header">
             </div>
         </div>
@@ -156,7 +155,6 @@
 
         <div class="header-right">
             <div class="header-item">
-                <span id="txt-langue">LANGUE</span> 
                 <img src="img/languages_black.png" id="lang-icon" class="icon-header">
                 <ul class="dropdown">
                     <li onclick="changeLanguage('en')">English</li>
@@ -236,7 +234,7 @@
                 Pour participer, il suffit simplement de nous envoyer un portfolio ou un lien vers vos créations.<br><br>
                 Peu importe votre expérience, votre visibilité ou votre parcours : si vous avez envie de partager votre art et de respecter notre espace et notre communauté, vous avez votre place chez nous. Tous les niveaux, styles et supports artistiques sont les bienvenus !
             </div>
-            <a href="mailto:contact@noctgalerie.com?subject=Candidature%20Portfolio%20-%20NOCT" class="submit-btn" id="btn-portfolio">Envoyer mon portfolio</a>
+            <a href="contact.html" class="submit-btn" id="btn-portfolio">Envoyer mon portfolio</a>
         </section>
 
         <div class="signature-container">
@@ -248,8 +246,7 @@
     <footer>
         <div>&copy; 2026 NOCT GALERIE</div>
         <div class="footer-links">
-            <a href="mailto:contact@noctgalerie.com">Contact</a>
-            <a href="rules.html">Règlement Intérieur</a>
+            <a href="contact.html">Contact</a>
         </div>
     </footer>
 
@@ -401,8 +398,6 @@
             localStorage.setItem('siteLang', lang);
 
             const t = translations[lang];
-            document.getElementById('txt-theme').textContent = t.theme;
-            document.getElementById('txt-langue').textContent = t.langue;
             document.getElementById('modal-login-title').textContent = t.modalTitle;
             
             document.getElementById('about-main-title').textContent = t.title;
