@@ -56,7 +56,6 @@ function checkLoginStatus() {
             <img src="${user.avatar}" class="avatar-header">
             <ul class="dropdown">
                 <li onclick="location.href='profile.html'">${noctLabel('profil')}</li>
-                <li onclick="location.href='dashboard.html'">${noctLabel('dashboard')}</li>
                 <li onclick="handleLogout()">${noctLabel('deconnexion')}</li>
             </ul>
         `;
@@ -70,6 +69,16 @@ function checkLoginStatus() {
     }
 }
 function updateAuthHeader() { checkLoginStatus(); }
+
+/* Identifiant stable de l'utilisateur connecté (provider + id du compte), utilisé comme clé Firestore
+   pour le profil/les projets. Distinct de l'uid anonyme Firebase (utilisé seulement pour les commentaires). */
+function noctCurrentUserKey() {
+    const currentUser = localStorage.getItem('noct_user');
+    if (!currentUser) return null;
+    const user = JSON.parse(currentUser);
+    if (!user.id || !user.provider) return null;
+    return `${user.provider.toLowerCase()}_${user.id}`;
+}
 
 /* --- THÈME CLAIR / SOMBRE --- */
 function updateAllVisuals() {
@@ -133,6 +142,7 @@ function noctDecodeGoogleJwt(token) {
 function handleGoogleCredentialResponse(response) {
     const payload = noctDecodeGoogleJwt(response.credential);
     const userObj = {
+        id: payload.sub,
         name: payload.name || payload.email || 'Utilisateur Google',
         avatar: payload.picture || 'img/avatar_default.svg',
         provider: 'Google'
@@ -140,6 +150,7 @@ function handleGoogleCredentialResponse(response) {
     localStorage.setItem('noct_user', JSON.stringify(userObj));
     closeAuthModal();
     updateAllVisuals();
+    if (typeof window.noctOnLoginChange === 'function') window.noctOnLoginChange();
 }
 
 function noctInitGoogleSignIn() {
@@ -210,6 +221,7 @@ function noctHandleDiscordRedirect() {
                 avatarUrl = `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.${ext}`;
             }
             const userObj = {
+                id: user.id,
                 name: user.global_name || user.username || 'Utilisateur Discord',
                 avatar: avatarUrl,
                 provider: 'Discord'
@@ -218,6 +230,7 @@ function noctHandleDiscordRedirect() {
             history.replaceState(null, '', window.location.pathname + window.location.search);
             closeAuthModal();
             updateAllVisuals();
+            if (typeof window.noctOnLoginChange === 'function') window.noctOnLoginChange();
         })
         .catch(err => {
             console.error('Connexion Discord impossible :', err);

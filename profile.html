@@ -13,29 +13,29 @@
         }
 
         /* --- HEADER ALIGNÉ SUR TROIS AXES --- */
-        header { 
+        header {
             display: grid;
             grid-template-columns: 1fr auto 1fr;
             align-items: center;
-            padding: 20px 40px; 
-            border-bottom: 1px solid var(--accent-grey); 
+            padding: 20px 40px;
+            border-bottom: 1px solid var(--accent-grey);
             background: var(--bg-solid); z-index: 1000; height: 40px;
         }
-        
+
         .header-left { display: flex; align-items: center; justify-content: flex-start; }
         .header-right { display: flex; align-items: center; gap: 35px; justify-content: flex-end; }
 
         .header-item {
             cursor: pointer;
             text-transform: uppercase;
-            letter-spacing: 2px; 
-            font-size: 0.75rem; display: flex; align-items: center; gap: 10px; color: inherit; 
+            letter-spacing: 2px;
+            font-size: 0.75rem; display: flex; align-items: center; gap: 10px; color: inherit;
             position: relative;
             padding-bottom: 10px;
             margin-bottom: -10px;
         }
-        .icon-header { width: 22px; height: auto; } 
-        
+        .icon-header { width: 22px; height: auto; }
+
         /* MENU DÉROULANT */
         .dropdown {
             display: none;
@@ -54,58 +54,76 @@
         .logo-center { display: flex; justify-content: center; align-items: center; }
         .logo-mini { width: 30px; cursor: pointer; }
 
-        /* --- LAYOUT --- */
-        .about-container { max-width: 900px; margin: 60px auto; padding: 0 40px; flex: 1; width: 100%; box-sizing: border-box; }
+        /* --- PORTE D'ENTRÉE (non connecté) --- */
+        .hub-gate { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 60px 20px; }
+        .hub-gate-title { font-family: 'AvantGardeBold', sans-serif; font-size: 2rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 20px; }
+        .hub-gate-text { font-size: 1rem; opacity: 0.8; margin-bottom: 30px; max-width: 420px; }
 
-        .page-title {
-            font-family: 'AvantGardeBold', sans-serif;
-            font-size: 2.5rem; letter-spacing: 4px; text-transform: uppercase;
-            margin-bottom: 50px; text-align: left;
-        }
-
-        .section-concept { margin-bottom: 60px; }
-        .section-title {
+        /* --- HUB PROFIL / EXPOSITIONS / PROJETS --- */
+        .hub-layout { display: none; flex: 1; width: 100%; max-width: 1100px; margin: 60px auto; padding: 0 40px; gap: 50px; box-sizing: border-box; }
+        .hub-sidebar { width: 200px; flex-shrink: 0; display: flex; flex-direction: column; gap: 5px; border-right: 1px solid var(--accent-grey); padding-right: 20px; }
+        .hub-tab {
             font-family: 'LouisGeorgeCafe', sans-serif;
-            font-weight: bold; font-size: 1.4rem; letter-spacing: 2px;
-            text-transform: uppercase; margin-bottom: 20px;
-            text-align: left;
+            text-transform: uppercase; letter-spacing: 1px; font-size: 0.95rem;
+            padding: 14px 10px; cursor: pointer; color: var(--meta-grey);
+            border-left: 2px solid transparent; transition: all 0.2s ease;
         }
-        .text-p { font-size: 1.1rem; line-height: 1.8; text-align: justify; color: var(--text-color); opacity: 0.9; margin-bottom: 20px; }
+        .hub-tab:hover { color: var(--text-color); }
+        .hub-tab.active { color: var(--text-color); border-left-color: var(--text-color); font-weight: bold; }
 
-        .key-facts { display: flex; gap: 40px; margin: 40px 0; }
-        .fact-box { flex: 1; border-left: 2px solid var(--text-color); padding-left: 20px; }
-        .fact-number { font-family: 'AvantGardeBold', sans-serif; font-size: 2rem; margin-bottom: 5px; }
-        .fact-label { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; color: var(--meta-grey); }
+        .hub-content { flex: 1; min-width: 0; }
+        .hub-pane { display: none; }
+        .hub-pane.active { display: block; }
 
-        .participation-panel {
-            background: var(--panel-bg);
-            padding: 40px; border-radius: 6px;
-            border: 1px solid var(--accent-grey); margin-top: 60px;
+        .hub-pane-title {
+            font-family: 'AvantGardeBold', sans-serif;
+            font-size: 1.8rem; letter-spacing: 3px; text-transform: uppercase;
+            margin-bottom: 40px;
         }
-        
+
+        .profil-avatar-wrap {
+            position: relative; width: 140px; height: 140px; margin-bottom: 30px; cursor: pointer;
+        }
+        .profil-avatar-wrap img {
+            width: 140px; height: 140px; border-radius: 50%; object-fit: cover;
+            border: 1px solid var(--accent-grey); display: block;
+        }
+        .profil-avatar-overlay {
+            position: absolute; inset: 0; border-radius: 50%;
+            background: rgba(0,0,0,0.5); color: #fff;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px;
+            opacity: 0; transition: opacity 0.2s ease; text-align: center; padding: 10px; box-sizing: border-box;
+        }
+        .profil-avatar-wrap:hover .profil-avatar-overlay { opacity: 1; }
+
+        .profil-field { margin-bottom: 25px; max-width: 500px; }
+        .profil-field label {
+            display: block; font-size: 0.8rem; text-transform: uppercase;
+            letter-spacing: 1px; color: var(--meta-grey); margin-bottom: 8px;
+        }
+        .profil-field input, .profil-field textarea {
+            width: 100%; background: transparent; border: 1px solid var(--accent-grey);
+            border-radius: 4px; padding: 12px 14px; font-family: inherit; font-size: 1rem;
+            color: var(--text-color); box-sizing: border-box;
+        }
+        .profil-field textarea { resize: vertical; min-height: 100px; }
+
+        .hub-save-row { display: flex; align-items: center; gap: 20px; margin-top: 10px; }
+        .hub-save-status { font-size: 0.85rem; opacity: 0.8; }
+
+        .hub-coming-soon { opacity: 0.7; font-size: 1rem; }
+
         .submit-btn {
             display: inline-block;
             font-family: 'LouisGeorgeCafe', sans-serif;
             font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px;
             color: var(--text-color); background: transparent;
             border: 1px solid var(--text-color); padding: 12px 30px;
-            margin-top: 15px; cursor: pointer; border-radius: 4px; text-decoration: none;
+            cursor: pointer; border-radius: 4px; text-decoration: none;
             transition: all 0.3s ease;
         }
         .submit-btn:hover { background: var(--text-color); color: var(--bg-solid); }
-
-        /* --- LOGO SIGNATURE --- */
-        .signature-container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            margin: 80px 0 40px 0;
-            opacity: 0.6;
-            transition: opacity 0.3s;
-        }
-        .signature-container:hover { opacity: 1; }
-        #logo-signature { width: 120px; height: auto; margin-bottom: 10px; }
-        .signature-tagline { font-family: 'AvantGardeBold', sans-serif; letter-spacing: 5px; font-size: 0.8rem; }
 
         /* --- FOOTER --- */
         footer {
@@ -126,12 +144,15 @@
             .icon-header { width: 16px; }
             .logo-mini { width: 24px; }
 
-            .about-container { padding: 0 20px; margin: 30px auto; }
-            .page-title { font-size: 1.6rem; letter-spacing: 2px; margin-bottom: 30px; }
-            .section-title { font-size: 1.1rem; }
-            .text-p { font-size: 1rem; text-align: left; }
-            .key-facts { flex-direction: column; gap: 20px; }
-            .participation-panel { padding: 25px 20px; }
+            .hub-layout { flex-direction: column; padding: 0 20px; margin: 30px auto; gap: 30px; }
+            .hub-sidebar {
+                width: 100%; flex-direction: row; justify-content: space-between;
+                border-right: none; border-bottom: 1px solid var(--accent-grey);
+                padding-right: 0; padding-bottom: 10px;
+            }
+            .hub-tab { border-left: none; border-bottom: 2px solid transparent; padding: 8px 5px; font-size: 0.75rem; }
+            .hub-tab.active { border-left: none; border-bottom-color: var(--text-color); }
+            .hub-pane-title { font-size: 1.3rem; margin-bottom: 25px; }
 
             footer { flex-direction: column; gap: 15px; padding: 30px 20px; text-align: center; }
             .footer-links { gap: 20px; }
@@ -146,7 +167,7 @@
                 <img src="img/theme_black.png" id="theme-icon" class="icon-header">
             </div>
         </div>
-        
+
         <div class="logo-center">
             <a href="index.html">
                 <img src="img/logo_white.png" id="logo-header" class="logo-mini" alt="Retour Accueil">
@@ -188,6 +209,65 @@
             </div>
         </div>
     </div>
+
+    <!-- PORTE D'ENTRÉE : visible seulement si personne n'est connecté -->
+    <div id="hub-gate" class="hub-gate">
+        <div class="hub-gate-title" id="gate-title">Connecte-toi</div>
+        <div class="hub-gate-text" id="gate-text">Connecte-toi pour accéder à ton profil.</div>
+        <button class="submit-btn" id="gate-btn" onclick="openAuthModal()">Se connecter</button>
+    </div>
+
+    <!-- HUB : visible seulement si connecté -->
+    <div id="hub-layout" class="hub-layout">
+        <nav class="hub-sidebar">
+            <div class="hub-tab active" data-tab="profil" onclick="switchHubTab('profil')" id="tab-label-profil">Profil</div>
+            <div class="hub-tab" data-tab="expositions" onclick="switchHubTab('expositions')" id="tab-label-expositions">Expositions</div>
+            <div class="hub-tab" data-tab="projets" onclick="switchHubTab('projets')" id="tab-label-projets">Projets</div>
+        </nav>
+
+        <div class="hub-content">
+            <div id="tab-profil" class="hub-pane active">
+                <div class="hub-pane-title" id="pane-title-profil">Profil</div>
+
+                <div class="profil-avatar-wrap" onclick="document.getElementById('avatar-file-input').click()">
+                    <img src="img/avatar_default.svg" id="profil-avatar-img" alt="Avatar">
+                    <div class="profil-avatar-overlay" id="avatar-hint">Changer la photo</div>
+                </div>
+                <input type="file" id="avatar-file-input" accept="image/*" style="display:none" onchange="handleAvatarUpload(event)">
+
+                <div class="profil-field">
+                    <label id="label-name" for="profil-name-input">Nom</label>
+                    <input type="text" id="profil-name-input" maxlength="80">
+                </div>
+
+                <div class="profil-field">
+                    <label id="label-portfolio" for="profil-portfolio-input">Lien portfolio</label>
+                    <input type="url" id="profil-portfolio-input" maxlength="300" placeholder="https://...">
+                </div>
+
+                <div class="profil-field">
+                    <label id="label-bio" for="profil-bio-input">Descriptif</label>
+                    <textarea id="profil-bio-input" maxlength="1000"></textarea>
+                </div>
+
+                <div class="hub-save-row">
+                    <button class="submit-btn" id="save-btn" onclick="saveProfile()">Enregistrer</button>
+                    <span class="hub-save-status" id="hub-save-status"></span>
+                </div>
+            </div>
+
+            <div id="tab-expositions" class="hub-pane">
+                <div class="hub-pane-title" id="pane-title-expositions">Expositions</div>
+                <p class="hub-coming-soon" id="coming-soon-expositions">Bientôt disponible.</p>
+            </div>
+
+            <div id="tab-projets" class="hub-pane">
+                <div class="hub-pane-title" id="pane-title-projets">Projets</div>
+                <p class="hub-coming-soon" id="coming-soon-projets">Bientôt disponible.</p>
+            </div>
+        </div>
+    </div>
+
     <footer>
         <div>&copy; 2026 NOCT GALERIE</div>
         <div class="footer-links">
@@ -197,146 +277,68 @@
 
     <script src="https://accounts.google.com/gsi/client" async></script>
     <script src="js/noct-shared.js"></script>
+
+    <!-- Firestore : lecture/écriture du profil de l'utilisateur connecté -->
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
+        import { getAuth, signInAnonymously, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
+        import { getFirestore, doc, getDoc, setDoc } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+
+        const NOCT_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyB5dYJXDbn-p7WVMrc2bAkq1YkFHntFMdg",
+            authDomain: "noct-galerie.firebaseapp.com",
+            projectId: "noct-galerie",
+            storageBucket: "noct-galerie.firebasestorage.app",
+            messagingSenderId: "154542524221",
+            appId: "1:154542524221:web:ca915dba55b47abfbe2754"
+        };
+
+        window.noctFirestoreFns = { doc, getDoc, setDoc };
+        window.noctFirebaseConfigured = NOCT_FIREBASE_CONFIG.apiKey !== "REMPLACER";
+
+        if (window.noctFirebaseConfigured) {
+            const app = initializeApp(NOCT_FIREBASE_CONFIG);
+            const auth = getAuth(app);
+            window.noctDb = getFirestore(app);
+            window.noctAuthReady = new Promise((resolve) => {
+                onAuthStateChanged(auth, (user) => {
+                    if (user) {
+                        resolve(user.uid);
+                    } else {
+                        signInAnonymously(auth).catch((err) => console.error('Connexion anonyme Firebase impossible :', err));
+                    }
+                });
+            });
+        } else {
+            window.noctAuthReady = Promise.resolve(null);
+        }
+
+        window.dispatchEvent(new Event('noct-firebase-ready'));
+    </script>
+
     <script>
         const body = document.getElementById('main-body');
         let currentLang = 'fr';
 
+        const NOCT_CLOUDINARY_CLOUD = 'don4mxxu';
+        const NOCT_CLOUDINARY_PRESET = 'noct_uploads';
+        let profileAvatarUrl = '';
+
         const translations = {
-            fr: {
-                theme: "THEME", langue: "LANGUE", connexion: "CONNEXION", profil: "PROFIL", deconnexion: "Déconnexion", modalTitle: "Se connecter",
-                title: "Qu’est-ce que NOCT ?", objTitle: "Nos objectifs",
-                objText: "NOCT est une galerie d’art, actuellement virtuelle, ayant pour mission d’offrir un espace d’expression, de visibilité et de rencontre aux passionnés ainsi qu’à celles et ceux désireux d’expérimenter.<br><br>Nous souhaitons permettre aux artistes de rencontrer un public, des professionnels du monde de la culture, mais aussi d’échanger avec d’autres artistes.<br><br>Pluridisciplinaire, NOCT souhaite toucher à de nombreux domaines et supports artistiques : peinture traditionnelle et digitale, sculpture traditionnelle et numérique, photographie, animation 2D et 3D, couture, poterie, poésie, etc.<br><br>Le tout à travers des expositions à thème et des artistes différents mis en avant chaque mois.<br><br>NOCT, c’est donc :",
-                fact1: "Expositions à thème par an", fact2: "Vitrine d'artiste par mois",
-                histTitle: "Notre Histoire",
-                histText: "La galerie est née d’un ras-le-bol d’artistes à qui personne ne donnait de première chance.<br><br>De son nom d’artiste “TIRED”, Laurence cofonde l’association Ecliipse avec une autre artiste partageant les mêmes visions. Ensemble, elles organisent des expositions à thème, principalement tournées vers des sujets psychologiques et humains.<br><br>Ecliipse partageait les mêmes valeurs que NOCT : un accès à l’art pour tous, l’importance d’offrir une première opportunité, l’ouverture à tous les supports artistiques tant que c'est créé par l’humain, ainsi que le partage et la communauté.<br><br>Après une pause de l’association par faute de salle pour exposer dans leur ville, Laurence ressent rapidement un manque de création et d’activité artistique. C’est alors qu’elle décide de lancer NOCT, avec comme ambition, à terme, d’ouvrir sa propre galerie physique.",
-                expTitle: "Exposer chez NOCT",
-                expText: "Chez NOCT, nous pensons que chacun mérite une chance d’exposer son univers.<br><br>Pour participer, il suffit simplement de nous envoyer un portfolio ou un lien vers vos créations.<br><br>Peu importe votre expérience, votre visibilité ou votre parcours : si vous avez envie de partager votre art et de respecter notre espace et notre communauté, vous avez votre place chez nous. Tous les niveaux, styles et supports artistiques sont les bienvenus !",
-                btnPort: "Envoyer mon portfolio"
-            },
-            en: {
-                theme: "THEME", langue: "LANGUAGE", connexion: "LOGIN", profil: "PROFILE", deconnexion: "Logout", modalTitle: "Log in",
-                title: "What is NOCT?", objTitle: "Our objectives",
-                objText: "NOCT is an art gallery, currently virtual, whose mission is to offer a space for expression, visibility, and encounters to enthusiasts as well as those wishing to experiment.<br><br>We want to allow artists to meet an audience, culture professionals, but also to exchange with other artists.<br><br>Multidisciplinary, NOCT wants to touch upon many artistic fields and mediums: traditional and digital painting, traditional and digital sculpture, photography, 2D and 3D animation, sewing, pottery, poetry, etc.<br><br>All through themed exhibitions and different artists highlighted every month.<br><br>NOCT is therefore:",
-                fact1: "Themed exhibitions per year", fact2: "Artist showcase per month",
-                histTitle: "Our History",
-                histText: "The gallery was born from a fatigue of artists to whom nobody gave a first chance.<br><br>Under her artist name 'TIRED', Laurence co-founded the Ecliipse association with another artist sharing the same visions. Together, they organized themed exhibitions, mainly focused on psychological and human subjects.<br><br>Ecliipse shared the same values as NOCT: access to art for all, the importance of offering a first opportunity, openness to all artistic mediums as long as it is human-created, as well as sharing and community.<br><br>After a hiatus of the association due to a lack of exhibition space in their city, Laurence quickly felt a lack of creation and artistic activity. That is when she decided to launch NOCT, with the long-term ambition of opening her own physical gallery.",
-                expTitle: "Exhibit at NOCT",
-                expText: "At NOCT, we believe everyone deserves a chance to exhibit their universe.<br><br>To participate, simply send us a portfolio or a link to your creations.<br><br>No matter your experience, visibility, or background: if you want to share your art and respect our space and community, you have a place with us. All levels, styles, and artistic mediums are welcome!",
-                btnPort: "Send my portfolio"
-            },
-            zh: {
-                theme: "主题", langue: "语言", connexion: "登录", profil: "个人资料", deconnexion: "登出", modalTitle: "登录",
-                title: "什么是 NOCT？", objTitle: "我们的目标",
-                objText: "NOCT 是一个艺术画廊，目前是虚拟的，其使命 es 为爱好者以及希望进行实验的人们提供表达、可见性和相遇的空间。<br><br>我们希望让艺术家能够接触到观众、文化领域的专业人士，同时也与其他艺术家进行交流。<br><br>多学科的 NOCT 希望触及许多艺术领域 and 媒介：传统与数字绘画、传统与数字雕塑、摄影、2D 与 3D 动画、缝纫、陶艺、诗歌等。<br><br>这一切都通过主题展览和每月重点展示的不同艺术家来实现。<br><br>因此，NOCT 是：",
-                fact1: "每年主题展览数", fact2: "每月艺术家橱窗数",
-                histTitle: "我们的历史",
-                histText: "画廊诞生于艺术家们对无人给予首个机会的厌倦。<br><br>劳伦斯以其艺名“TIRED”与另一位拥有相同愿景的艺术家共同创立了 Ecliipse 协会。她们共同组织了主题展览，主要聚焦于心理和人类主题。<br><br>Ecliipse 与 NOCT 共享相同的价值观：人人皆可接触艺术、提供首个机会的重要性、对所有只要 es 人类创作的艺术媒介的开放性，以及分享和社区。<br><br>由于在所在的城市缺乏展览场地，协会暂停后，劳伦斯很快感受到了创作和艺术活动的缺乏。就在那时，她决定推出 NOCT，其长远目标 es 开设自己的实体画廊。",
-                expTitle: "在 NOCT 展览",
-                expText: "在 NOCT，我们相信每个人都值得拥有一个展示自己世界的机会。<br><br>要参与其中，只需向我们发送作品集或您作品的链接即可。<br><br>无论您的经验、知名度或背景如何：只要您想分享您的艺术并尊重我们的空间和社区，您在我们这里就有一席之地。欢迎所有水平、风格和艺术媒介！",
-                btnPort: "发送我的作品集"
-            },
-            ru: {
-                theme: "ТЕМА", langue: "ЯЗЫК", connexion: "ВХОД", profil: "ПРОФИЛЬ", deconnexion: "Выйти", modalTitle: "Вход",
-                title: "Что такое NOCT?", objTitle: "Наши цели",
-                objText: "NOCT — это художественная галерея, в настоящее время виртуальная, миссия которой — предоставить пространство для самовыражения, видимости и встреч как энтузиастам, так и тем, кто желает экспериментировать.<br><br>Мы хотим позволить художникам встречаться с публикой, профессионалами в сфере культуры, а также общаться с другими создателями.<br><br>Многодисциплинарная галерея NOCT стремится охватить множество художественных областей и направлений: традиционную и цифровую живопись, традиционную и цифровую скульптуру, фотографию, 2D и 3D анимацию, шитье, гончарное дело, поэзию и т. д.<br><br>Все это через тематические выставки и знакомство с новыми художниками каждый месяц.<br><br>Итак, NOCT — это:",
-                fact1: "Тематические выставки в год", fact2: "Витрина художника в месяц",
-                histTitle: "Наша история",
-                histText: "Галерея родилась из усталости художников, которым никто не давал первого шанса.<br><br>Под своим творческим псевдонимом «TIRED» Лоранс основала ассоциацию Ecliipse вместе с другой художницей, разделяющей те же взгляды. Вместе они организовывали тематические выставки, в основном посвященные психологическим и человеческим темам.<br><br>Ecliipse разделяла те же ценности, что и NOCT: доступ к искусству для всех, важность предоставления первой возможности, открытость для любых художественных носителей, если они созданы человеком, а также обмен опытом и сообщество.<br><br>После того как деятельность ассоциации была приостановлена из-за отсутствия выставочных залов в их городе, Лоранс вскоре почувствовала нехватку творчества и художественной активности. Именно тогда она решила запустить NOCT с долгосрочной целью открыть собственную физическую галерею.",
-                expTitle: "Выставляться в NOCT",
-                expText: "В NOCT мы считаем, что каждый заслуживает шанс показать свою вселенную.<br><br>Чтобы принять участие, просто отправьте нам портфолио или ссылку на ваши работы.<br><br>Независимо от вашего опыта, известности или происхождения: если у вас есть желание делиться своим искусством и уважать наше пространство и сообщество, вам рады у нас. Приветствуются все уровни, стили и художественные направления!",
-                btnPort: "Отправить мое портфолио"
-            },
-            ar: {
-                theme: "المظهر", langue: "اللغة", connexion: "تسجيل الدخول", profil: "الملف الشخصي", deconnexion: "تسجيل الخروج", modalTitle: "تسجيل الدخول",
-                title: "ما هو NOCT؟", objTitle: "أهدافنا",
-                objText: "NOCT هو معرض فني، افتراضي حاليًا، مهمته توفير مساحة للتعبير والرؤية واللقاء للمتحمسين وكذلك أولئك الذين يرغبون في التجريب.<br><br>نريد تمكين الفنانين من لقاء الجمهور والمتخصصين في عالم الثقافة، وكذلك تبادل الأفكار مع فنانين آخرين.<br><br>يهدف معرض NOCT متعدد التخصصات إلى لمس العديد de المجالات والوسائط الفنية: الرسم التقليدي والرقمي، النحت التقليدي والرقمي، التصوير الفوتوغرافي، الرسوم المتحركة ثنائية وثلاثية الأبعاد، الخياطة، الفخار، الشعر، إلخ.<br><br>كل ذلك من خلال معارض موضوعية وفنانين مختلفين يتم تسليط الضوء عليهم كل شهر.<br><br>بالتالي، فإن NOCT هو:",
-                fact1: "معارض موضوعية في السنة", fact2: "واجهة فنان كل شهر",
-                histTitle: "تاريخنا",
-                histText: "وُلد المعرض من استياء الفنانين الذين لم يمنحهم أحد فرصة أولى.<br><br>تحت اسمها الفني 'TIRED'، شاركت لورانس في تأسيس جمعية Ecliipse مع فنانة أخرى تشاركها نفس الرؤى. معًا، نظموا معارض موضوعية ركزت بشكل أساسي على المواضيع النفسية والإنسانية.<br><br>شارك ت جمعية Ecliipse نفس قيم NOCT: إمكانية الوصول إلى الفن للجميع، أهمية تقديم الفرصة الأولى، الانفتاح على جميع الوسائط الفنية طالما أنها من صنع الإنسان، بالإضافة إلى المشاركة والمجتمع.<br><br>بعد توقف الجمعية مؤقتًا بسبب عدم وجود قاعة للعرض في مدينتهم، شعرت لورانس بسرعة بنقص في الإبداع والنشاط الفني. عندها قررت إطلاق NOCT، مع طموح، على المدى الطويل، لفتح معرضها المادي الخاص.",
-                expTitle: "العرض في NOCT",
-                expText: "في NOCT، نؤمن أن الجميع يستحق فرصة لعرض عالمه الفني.<br><br>للمشاركة، ما عليك سوى إرسال ملف أعمالك أو رابط لإبداعاتك.<br><br>بغض النظر عن خبرتك أو شعبيتك أو خلفيتك: إذا كانت لديك الرغبة في مشاركة فنك واحترام مساحتنا ومجتمعنا، فلك مكان بيننا. جميع المستويات والأساليب والوسائط الفنية مرحب بها!",
-                btnPort: "إرسال ملف أعمالي"
-            },
-            ja: {
-                theme: "テーマ", langue: "言語", connexion: "ログイン", profil: "プロフィール", deconnexion: "ログアウト", modalTitle: "ログイン",
-                title: "NOCTとは？", objTitle: "私たちの目的",
-                objText: "NOCTは、現在はバーチャルなアートギャラリーであり、愛好家や実験してみたい人々に表現、認知、还原して出会いの場を提供することを使命としています。<br><br>アーティストが観客や文化界の専門家と出会い、また他のアーティストと交流できる環境を作りたいと考えています。<br><br>多角的なアプローチを持つNOCTは、伝統的・デジタル絵画、伝統的・デジタル彫刻、写真、2D・3Dアニメーション、裁縫、陶芸、詩など、多くの芸術分野や媒体を扱います。<br><br>これらはすべて、毎月ハイライトされるテーマ別の展覧会や異なるアーティストを通じて行われます。<br><br>したがって、NOCTは以下を意味します：",
-                fact1: "年間のテーマ展覧会数", fact2: "月間のアーティスト紹介数",
-                histTitle: "私たちの歴史",
-                histText: "このギャラリーは、誰からも最初のチャンスを与えられなかったアーティストたちの不満から生まれました。<br><br>ローレンスは、アーティスト名「TIRED」として、同じビジョンを持つ別のアーティストとともにEcliipse協会を共同設立しました。彼女たちは主に心理的および人間的なテーマに焦点を当てたテーマ展を企画しました。<br><br>EcliipseはNOCTと同じ価値観を共有していました。すべての人へのアートへのアクセス、最初の機会を提供することの重要性、人間によって作成されたものである限りすべての芸術媒体への開放性、そして共有とコミュニティです。<br><br>街での展示会場不足を理由に協会が休止した後、ローレンスはすぐに創作や芸術活動の不足を感じました。そこで彼女は、最終的に独自の物理的なギャラリーを開くという野望を持ってNOCTを立ち上げることにしました。",
-                expTitle: "NOCTで展示する",
-                expText: "NOCTでは、誰もが自分の世界を展示するチャンスを持つに値すると信じています。<br><br>参加するには、ポートフォリオまたは作品へのリンクをお送りいただくだけです。<br><br>経験、知名度、経歴は関係ありません。あなたのアートを共有し、私たちのスペースとコミュニティを尊重したいという気持ちがあれば、ここにあなたの場所があります。すべてのレベル、スタイル、芸術媒体を歓迎します！",
-                btnPort: "ポートフォリオを送る"
-            },
-            pt: {
-                theme: "TEMA", langue: "IDIOMA", connexion: "CONEXÃO", profil: "PERFIL", deconnexion: "Sair", modalTitle: "Entrar",
-                title: "O que é a NOCT?", objTitle: "Nossos objetivos",
-                objText: "A NOCT é uma galeria de arte, atualmente virtual, com a missão de oferecer um espaço de expressão, visibilidade e encontro para entusiastas e para quem deseja experimentar.<br><br>Queremos permitir que os artistas encontrem um público, profissionais do mundo da cultura, e também troquem experiências com outros artistas.<br><br>Multidisciplinar, a NOCT deseja abranger diversas áreas e suportes artísticos: pintura tradicional e digital, escultura tradicional e digital, fotografia, animação 2D e 3D, costura, cerâmica, poesia, etc.<br><br>Tudo isso por meio de exposições temáticas e diferentes artistas destacados a cada mês.<br><br>A NOCT é, portanto:",
-                fact1: "Exposições temáticas por ano", fact2: "Vitrine de artista por mês",
-                histTitle: "Nossa História",
-                histText: "A galeria nasceu do cansaço de artistas a quem ninguém dava uma primeira oportunidade.<br><br>Com o seu nome artístico 'TIRED', Laurence cofundou a associação Ecliipse com outra artista que partilhava das mesmas visões. Juntas, organizaram exposições temáticas, focadas principalmente em temas psicológicos e humanos.<br><br>A Ecliipse partilhava dos mesmos valores da NOCT: acesso à arte para todos, a importância de oferecer uma primeira oportunidade, a abertura a todos os suportes artísticos desde que criados por humanos, além da partilha e da comunidade.<br><br>Após uma pausa na associação por falta de salas para expor na sua cidade, Laurence sentiu rapidamente falta da criação e da atividade artística. Foi então que decidiu lançar a NOCT, com a ambição de, a longo prazo, abrir a sua própria galeria física.",
-                expTitle: "Expor na NOCT",
-                expText: "Na NOCT, acreditamos que todos merecem uma oportunidade de expor o seu universo.<br><br>Para participar, basta enviar-nos um portfólio ou um link para as suas criações.<br><br>Não importa a sua experiência, visibilidade ou percurso: se tem vontade de partilhar a sua arte e respeitar o nosso espaço e a nossa comunidade, o seu lugar é connosco. Todos os níveis, styles e suportes artísticos são bem-vindos!",
-                btnPort: "Enviar meu portfólio"
-            },
-            de: {
-                theme: "THEME", langue: "SPRACHE", connexion: "LOGIN", profil: "PROFIL", deconnexion: "Abmelden", modalTitle: "Anmelden",
-                title: "Was ist NOCT?", objTitle: "Unsere Ziele",
-                objText: "NOCT ist eine derzeit virtuelle Kunstgalerie, deren Mission es ist, sowohl Kunstbegeisterten als auch Experimentierfreudigen einen Raum für Ausdruck, Sichtbarkeit und Begegnung zu bieten.<br><br>Wir möchten es Künstlern ermöglichen, ein Publikum und Fachleute aus der Kulturwelt zu treffen, aber auch sich mit anderen Künstlern auszutauschen.<br><br>Als multidisziplinäre Galerie möchte NOCT viele künstlerische Bereiche und Medien ansprechen: traditionelle und digitale Malerei, traditionelle und digitale Skulptur, Fotografie, 2D- und 3D-Animation, Nähen, Töpferei, Poesie usw.<br><br>All dies durch Themenausstellungen und monatlich wechselnde Künstler im Rampenlicht.<br><br>NOCT ist also:",
-                fact1: "Themenausstellungen pro Jahr", fact2: "Künstlerschaufenster pro Monat",
-                histTitle: "Unsere Geschichte",
-                histText: "Die Galerie entstand aus der Frustration von Künstlern, denen niemand eine erste Chance gab.<br><br>Unter ihrem Künstlernamen „TIRED“ gründete Laurence zusammen mit einer anderen Künstlerin, die dieselben Visionen teilte, den Verein Ecliipse. Gemeinsam organisierten sie Themenausstellungen, die sich hauptsächlich mit psychologischen und menschlichen Themen befassten.<br><br>Ecliipse teilte die gleichen Werte wie NOCT: Zugang zur Kunst für alle, die Wichtigkeit, eine erste Chance zu bieten, Offenheit für alle künstlerischen Medien, solange sie von Menschen geschaffen wurden, sowie Teilen und Gemeinschaft.<br><br>Nach einer Pause des Vereins mangels Ausstellungsräumen in ihrer Stadt verspürte Laurence schnell einen Mangel an Kreation und künstlerischer Aktivität. Da beschloss sie, NOCT ins Leben zu rufen, mit dem langfristigen Ziel, eine eigene physische Galerie zu eröffnen.",
-                expTitle: "Bei NOCT ausstellen",
-                expText: "Wir bei NOCT glauben, dass jeder eine Chance verdient, sein Universum zu präsentieren.<br><br>Um teilzunehmen, senden Sie uns einfach ein Portfolio oder einen Link zu Ihren Kreationen.<br><br>Egal wie viel Erfahrung, Sichtbarkeit oder Hintergrund Sie haben: Wenn Sie Ihre Kunst teilen und unseren Raum sowie unsere Gemeinschaft respektieren möchten, haben Sie Ihren Platz bei uns. Alle Niveaus, Stile und künstlerischen Medien sind willkommen!",
-                btnPort: "Mein Portfolio senden"
-            },
-            es: {
-                theme: "TEMA", langue: "IDIOMA", connexion: "CONEXIÓN", profil: "PERFIL", deconnexion: "Cerrar sesión", modalTitle: "Conectarse",
-                title: "¿Qué es NOCT?", objTitle: "Nos objetivos",
-                objText: "NOCT es una galería de arte, actualmente virtual, cuya misión es ofrecer un espacio de expresión, visibilidad y encuentro tanto a entusiastas como a aquellos que deseen experimentar.<br><br>Queremos permitir que los artistas se encuentren con un público, con profesionales del mundo de la cultura, pero también que intercambien con otros creadores.<br><br>Multidisciplinar, NOCT desea abarcar numerosos campos y soportes artísticos: pintura tradicional y digital, escultura tradicional y digital, fotografía, animación 2D y 3D, costura, alfarería, poesía, etc.<br><br>Todo ello a través de exposiciones temáticas y diferentes artistas destacados cada mes.<br><br>NOCT es, por lo tanto:",
-                fact1: "Exposiciones temáticas por año", fact2: "Escaparate de artista al mes",
-                histTitle: "Nuestra Historia",
-                histText: "La galería nació del hartazgo de artistas a quem nadie daba una primera oportunidad.<br><br>Con su nombre artístico 'TIRED', Laurence cofundó la asociación Ecliipse con otra artista que compartía sus mismas visiones. Juntas, organizaron exposiciones temáticas, principalmente orientadas hacia temas psicológicos y humanos.<br><br>Ecliipse compartía los mismos valores que NOCT: acceso al arte para todos, la importancia de ofrecer una primera oportunidad, la apertura a todos los soportes artísticos siempre que sean creados por humanos, así como el compartir y la comunidad.<br><br>Tras una pausa de la asociación por falta de salas para exponer en su ciudad, Laurence sintió rápidamente una falta de creación y actividad artística. Fue entonces cuando decidió lanzar NOCT, con la ambición, a largo plazo, de abrir su propia galería física.",
-                expTitle: "Exponer en NOCT",
-                expText: "En NOCT, creemos que cada persona merece una oportunidad de exponer su universo.<br><br>Para participar, solo tiene que enviarnos un portafolio o un enlace a sus creaciones.<br><br>No importa su experiencia, su visibilidad o su trayectoria: si tiene ganas de compartir su arte y de respetar nuestro espacio y nuestra comunidad, tiene un lugar con nosotros. ¡Todos los niveles, estilos y soportes artísticos son bienvenidos!",
-                btnPort: "Enviar mi portafolio"
-            },
-            ko: {
-                theme: "테마", langue: "언어", connexion: "로그인", profil: "프로필", deconnexion: "로그아웃", modalTitle: "로그인",
-                title: "NOCT란 무엇인가요?", objTitle: "우리의 목표",
-                objText: "NOCT는 현재 가상으로 운영되는 아트 갤러리로, 예술 애호가들과 실험을 원하는 모든 이들에게 표현과 가시성, 만남의 공간을 제공하는 것을 미션으로 합니다.<br><br>우리는 작가들이 대중 및 문화계 전문가들과 만나고, 다른 작가들과도 교류할 수 있도록 돕고자 합니다.<br><br>다학제적인 NOCT는 전통 및 디지털 회화, 전통 및 디지털 조각, 사진, 2D 및 3D 애니메이션, 재봉, 도예, 시 등 다양한 예술 분야와 매체를 아우르고자 합니다.<br><br>이 모든 것은 매달 강조되는 테마 전시회와 다양한 작가들을 통해 이루어집니다.<br><br>따라서 NOCT는 다음과 같습니다:",
-                fact1: "연간 테마 전시회 수", fact2: "월간 아티스트 쇼케이스 수",
-                histTitle: "우리의 역사",
-                histText: "이 갤러리는 아무도 첫 기회를 주지 않는 것에 지친 작가들의 마음에서 탄생했습니다.<br><br>로랑스는 자신의 작가명 'TIRED'로 같은 비전을 공유하는 다른 작가와 함께 Ecliipse 협회를 공동 설립했습니다. 그들은 주로 심리적이고 인간적인 주제를 다루는 테마 전시를 기획했습니다.<br><br>Ecliipse는 NOCT와 같은 가치를 공유했습니다. 모두를 위한 예술 접근성, 첫 기회 제공의 중요성, 인간이 창작한 것이라면 모든 예술 매체에 대한 개방성, 그리고 공유와 커뮤니티였습니다.<br><br>지역 내 전시 공간 부족으로 협회 활동이 중단된 후, 로랑스는 곧 창작และ 예술 활동의 부족을 느꼈습니다. 그리하여 그녀는 향후 자신만의 오프라인 갤러리를 열겠다는 야망을 품고 NOCT를 시작하기로 결심했습니다.",
-                expTitle: "NOCT에서 전시하기",
-                expText: "NOCT에서는 누구나 자신의 세계를 전시할 기회를 가질 자격이 있다고 믿습니다.<br><br>참여하려면 포트폴리오나 작품 링크를 보내주시기만 하면 됩니다.<br><br>경력, 인지도, 배경에 상관없이 자신의 예술을 공유하고 우리의 공간과 커뮤니티를 존중하고자 하는 마음만 있다면 당신의 자리는 여기에 있습니다. 모든 레벨, 스타일, 예술 매체를 환영합니다!",
-                btnPort: "내 포트폴리오 보내기"
-            },
-            th: {
-                theme: "ธีม", langue: "ภาษา", connexion: "เข้าสู่ระบบ", profil: "โปรไฟล์", deconnexion: "ออกจากระบบ", modalTitle: "เข้าสู่ระบบ",
-                title: "NOCT คืออะไร?", objTitle: "เป้าหมายของเรา",
-                objText: "NOCT คือแกลเลอรีศิลปะในรูปแบบเสมือนจริงในปัจจุบัน โดยมีพันธกิจในการมอบพื้นที่แห่งการแสดงออก การสร้างการรับรู้ และการพบปะสำหรับผู้ที่หลงใหลในศิลปะรวมถึงผู้ที่ต้องการทดลองสิ่งใหม่ๆ<br><br>เราต้องการช่วยให้ศิลปินได้พบกับผู้ชม ผู้เชี่ยวชาญในโลกวัฒนธรรม และแลกเปลี่ยนความเห็นกับศิลปินคนอื่นๆ<br><br>ด้วยความหลากหลายสาขา NOCT ต้องการเข้าถึงศิลปะในหลายแขนงและสื่อ: ภาพวาดดั้งเดิมและดิจิทัล, ประติมากรรมดั้งเดิมและดิจิทัล, การถ่ายภาพ, แอนิเมชัน 2D และ 3D, การเย็บปักถักร้อย, เครื่องปั้นดินเผา, บทกวี เป็นต้น<br><br>ทั้งหมดนี้ผ่านนิทรรศการตามธีมและศิลปินที่แตกต่างกันซึ่งจะถูกนำเสนอในแต่ละเดือน<br><br>ดังนั้น NOCT คือ:",
-                fact1: "นิทรรศการตามธีมต่อปี", fact2: "การนำเสนอศิลปินต่อเดือน",
-                histTitle: "ประวัติของเรา",
-                histText: "แกลเลอรีนี้เกิดขึ้นจากความอัดอั้นของศิลปินที่ไม่เคยได้รับโอกาสแรกจากใครเลย<br><br>ลอเรนซ์ในชื่อศิลปิน 'TIRED' ได้ร่วมก่อตั้งสมาคม Ecliipse กับศิลปินอีกคนที่มีวิสัยทัศน์เดียวกัน พวกเขาร่วมกันจัดนิทรรศการตามธีม โดยเน้นไปที่หัวข้อทางจิตวิทยาและมนุษย์เป็นหลัก<br><br>Ecliipse มีค่านิยมเดียวกับ NOCT: ศิลปะที่ทุกคนเข้าถึงได้, ความสำคัญของการมอบโอกาสแรก, การเปิดรับทุกสื่อศิลปะตราบใดที่สร้างสรรค์โดยมนุษย์ ตลอดจนการแบ่งปันและชุมชน<br><br>หลังจากสมาคมต้องหยุดพักไปเนื่องจากขาดสถานที่จัดแสดงในเมือง ลอเรนซ์ก็รู้สึกขาดหายการสร้างสรรค์และกิจกรรมทางศิลปะอย่างรวดเร็ว นั่นคือตอนที่เธอตัดสินใจเปิดตัว NOCT โดยมีความทะเยอทะยานที่จะเปิดแกลเลอรีจริงของตัวเองในระยะยาว",
-                expTitle: "จัดแสดงกับ NOCT",
-                expText: "ที่ NOCT เราเชื่อว่าทุกคนสมควรได้รับโอกาสในการแสดงโลกของตนเอง<br><br>หากต้องการเข้าร่วม เพียงส่งพอร์ตโฟลิโอหรือลิงก์ผลงานของคุณมาให้เรา<br><br>ไม่ว่าคุณจะมีประสบการณ์ ชื่อเสียง หรือภูมิหลังอย่างไร: ถ้าคุณต้องการแบ่งปันศิลปะของคุณและเคารพพื้นที่และชุมชนของเรา คุณก็มีที่สำหรับเรา ยินดีต้อนรับทุกระดับ สไตล์ และสื่อศิลปะ!",
-                btnPort: "ส่งพอร์ตโฟลิโอของฉัน"
-            },
-            vi: {
-                theme: "GIAO DIỆN", langue: "NGÔN NGỮ", connexion: "ĐĂNG NHẬP", profil: "HỒ SƠ", deconnexion: "Đăng xuất", modalTitle: "Đăng nhập",
-                title: "NOCT là gì?", objTitle: "Mục tiêu của chúng tôi",
-                objText: "NOCT là một triển lãm nghệ thuật, hiện tại là ảo, với sứ mệnh mang lại không gian thể hiện, sự hiển thị và gặp gỡ cho những người đam mê cũng như những ai mong muốn thử nghiệm.<br><br>Chúng tôi muốn cho phép các nghệ sĩ gặp gỡ công chúng, các chuyên gia trong thế giới văn hóa, nhưng cũng để trao đổi với các nghệ sĩ khác.<br><br>Đa ngành, NOCT mong muốn chạm đến nhiều lĩnh vực và chất liệu nghệ thuật: hội họa truyền thống và kỹ thuật số, điêu khắc truyền thống và kỹ thuật số, nhiếp ảnh, hoạt hình 2D và 3D, may mặc, gốm sứ, thơ ca, v.v.<br><br>Tất cả thông qua các triển lãm theo chủ đề và các nghệ sĩ khác nhau được làm nổi bật mỗi tháng.<br><br>Vì vậy, NOCT là:",
-                fact1: "Triển lãm theo chủ đề mỗi năm", fact2: "Không gian nghệ sĩ mỗi tháng",
-                histTitle: "Lịch sử của chúng tôi",
-                histText: "Triển lãm ra đời từ sự mệt mỏi của các nghệ sĩ khi không ai trao cho họ cơ hội đầu tiên.<br><br>With nghệ danh 'TIRED', Laurence đồng sáng lập hiệp hội Ecliipse với một nghệ sĩ khác chia sẻ cùng tầm nhìn. Cùng nhau, họ tổ chức các triển lãm theo chủ đề, chủ yếu xoay quanh các chủ đề tâm lý và con người.<br><br>Ecliipse chia sẻ cùng những giá trị với NOCT: tiếp cận nghệ thuật cho tất cả mọi người, tầm quan trọng của việc trao cơ hội đầu tiên, cởi mở với mọi chất liệu nghệ thuật miễn là do con người tạo ra, cũng như sự chia sẻ và cộng đồng.<br><br>Sau một thời gian tạm dừng hiệp hội vì thiếu phòng triển lãm trong thành phố của họ, Laurence nhanh chóng cảm thấy thiếu vắng sự sáng tạo và hoạt động nghệ thuật. Đó là lúc cô quyết định thành lập NOCT, với tham vọng lâu dài là mở triển lãm vật lý của riêng mình.",
-                expTitle: "Triển lãm tại NOCT",
-                expText: "Tại NOCT, chúng tôi tin rằng mọi người đều xứng đáng có cơ hội triển lãm thế giới của riêng mình.<br><br>Để tham gia, bạn chỉ cần gửi cho chúng tôi một danh mục tác phẩm (portfolio) hoặc một liên kết đến các sáng tạo của bạn.<br><br>Bất kể kinh nghiệm, mức độ hiển thị hay xuất phát điểm của bạn là gì: nếu bạn có mong muốn chia sẻ nghệ thuật của mình và tôn trọng không gian cũng như cộng đồng của chúng tôi, bạn có chỗ đứng ở đây. Tất cả các cấp độ, phong cách và chất liệu nghệ thuật đều được chào đón!",
-                btnPort: "Gửi portfolio của tôi"
-            }
+            fr: { modalTitle: "Se connecter", tabProfil: "Profil", tabExpositions: "Expositions", tabProjets: "Projets", nameLabel: "Nom", portfolioLabel: "Lien portfolio", bioLabel: "Descriptif", saveBtn: "Enregistrer", saved: "Profil enregistré.", saveError: "Une erreur est survenue, réessaie.", nameRequired: "Le nom est obligatoire.", uploading: "Envoi en cours...", uploadError: "Échec de l'envoi de l'image.", comingSoon: "Bientôt disponible.", gateTitle: "Connecte-toi", gateText: "Connecte-toi pour accéder à ton profil.", gateBtn: "Se connecter", avatarHint: "Changer la photo" },
+            en: { modalTitle: "Log in", tabProfil: "Profile", tabExpositions: "Exhibitions", tabProjets: "Projects", nameLabel: "Name", portfolioLabel: "Portfolio link", bioLabel: "Bio", saveBtn: "Save", saved: "Profile saved.", saveError: "Something went wrong, try again.", nameRequired: "Name is required.", uploading: "Uploading...", uploadError: "Image upload failed.", comingSoon: "Coming soon.", gateTitle: "Log in", gateText: "Log in to access your profile.", gateBtn: "Log in", avatarHint: "Change photo" },
+            zh: { modalTitle: "登录", tabProfil: "个人资料", tabExpositions: "展览", tabProjets: "项目", nameLabel: "姓名", portfolioLabel: "作品集链接", bioLabel: "简介", saveBtn: "保存", saved: "资料已保存。", saveError: "出现错误，请重试。", nameRequired: "姓名为必填项。", uploading: "上传中...", uploadError: "图片上传失败。", comingSoon: "即将推出。", gateTitle: "登录", gateText: "登录以访问您的个人资料。", gateBtn: "登录", avatarHint: "更换头像" },
+            ru: { modalTitle: "Вход", tabProfil: "Профиль", tabExpositions: "Выставки", tabProjets: "Проекты", nameLabel: "Имя", portfolioLabel: "Ссылка на портфолио", bioLabel: "Описание", saveBtn: "Сохранить", saved: "Профиль сохранён.", saveError: "Произошла ошибка, попробуйте снова.", nameRequired: "Имя обязательно.", uploading: "Загрузка...", uploadError: "Не удалось загрузить изображение.", comingSoon: "Скоро будет доступно.", gateTitle: "Войти", gateText: "Войдите, чтобы получить доступ к своему профилю.", gateBtn: "Войти", avatarHint: "Изменить фото" },
+            ar: { modalTitle: "تسجيل الدخول", tabProfil: "الملف الشخصي", tabExpositions: "المعارض", tabProjets: "المشاريع", nameLabel: "الاسم", portfolioLabel: "رابط ملف الأعمال", bioLabel: "الوصف", saveBtn: "حفظ", saved: "تم حفظ الملف الشخصي.", saveError: "حدث خطأ، حاول مرة أخرى.", nameRequired: "الاسم مطلوب.", uploading: "جارٍ الرفع...", uploadError: "فشل رفع الصورة.", comingSoon: "قريبًا.", gateTitle: "تسجيل الدخول", gateText: "سجّل الدخول للوصول إلى ملفك الشخصي.", gateBtn: "تسجيل الدخول", avatarHint: "تغيير الصورة" },
+            ja: { modalTitle: "ログイン", tabProfil: "プロフィール", tabExpositions: "展覧会", tabProjets: "プロジェクト", nameLabel: "名前", portfolioLabel: "ポートフォリオリンク", bioLabel: "紹介文", saveBtn: "保存", saved: "プロフィールを保存しました。", saveError: "エラーが発生しました。もう一度お試しください。", nameRequired: "名前は必須です。", uploading: "アップロード中...", uploadError: "画像のアップロードに失敗しました。", comingSoon: "近日公開。", gateTitle: "ログイン", gateText: "プロフィールにアクセスするにはログインしてください。", gateBtn: "ログイン", avatarHint: "写真を変更" },
+            pt: { modalTitle: "Entrar", tabProfil: "Perfil", tabExpositions: "Exposições", tabProjets: "Projetos", nameLabel: "Nome", portfolioLabel: "Link do portfólio", bioLabel: "Descrição", saveBtn: "Salvar", saved: "Perfil salvo.", saveError: "Ocorreu um erro, tente novamente.", nameRequired: "O nome é obrigatório.", uploading: "Enviando...", uploadError: "Falha ao enviar a imagem.", comingSoon: "Em breve.", gateTitle: "Entrar", gateText: "Entre para acessar seu perfil.", gateBtn: "Entrar", avatarHint: "Alterar foto" },
+            de: { modalTitle: "Anmelden", tabProfil: "Profil", tabExpositions: "Ausstellungen", tabProjets: "Projekte", nameLabel: "Name", portfolioLabel: "Portfolio-Link", bioLabel: "Beschreibung", saveBtn: "Speichern", saved: "Profil gespeichert.", saveError: "Ein Fehler ist aufgetreten, versuche es erneut.", nameRequired: "Name ist erforderlich.", uploading: "Wird hochgeladen...", uploadError: "Bild-Upload fehlgeschlagen.", comingSoon: "Demnächst verfügbar.", gateTitle: "Anmelden", gateText: "Melde dich an, um auf dein Profil zuzugreifen.", gateBtn: "Anmelden", avatarHint: "Foto ändern" },
+            es: { modalTitle: "Conectarse", tabProfil: "Perfil", tabExpositions: "Exposiciones", tabProjets: "Proyectos", nameLabel: "Nombre", portfolioLabel: "Enlace del portafolio", bioLabel: "Descripción", saveBtn: "Guardar", saved: "Perfil guardado.", saveError: "Ocurrió un error, inténtalo de nuevo.", nameRequired: "El nombre es obligatorio.", uploading: "Subiendo...", uploadError: "Error al subir la imagen.", comingSoon: "Próximamente.", gateTitle: "Conectarse", gateText: "Conéctate para acceder a tu perfil.", gateBtn: "Conectarse", avatarHint: "Cambiar foto" },
+            ko: { modalTitle: "로그인", tabProfil: "프로필", tabExpositions: "전시회", tabProjets: "프로젝트", nameLabel: "이름", portfolioLabel: "포트폴리오 링크", bioLabel: "소개", saveBtn: "저장", saved: "프로필이 저장되었습니다.", saveError: "오류가 발생했습니다. 다시 시도하세요.", nameRequired: "이름은 필수입니다.", uploading: "업로드 중...", uploadError: "이미지 업로드에 실패했습니다.", comingSoon: "곧 제공됩니다.", gateTitle: "로그인", gateText: "프로필에 접근하려면 로그인하세요.", gateBtn: "로그인", avatarHint: "사진 변경" },
+            th: { modalTitle: "เข้าสู่ระบบ", tabProfil: "โปรไฟล์", tabExpositions: "นิทรรศการ", tabProjets: "โปรเจกต์", nameLabel: "ชื่อ", portfolioLabel: "ลิงก์พอร์ตโฟลิโอ", bioLabel: "คำอธิบาย", saveBtn: "บันทึก", saved: "บันทึกโปรไฟล์แล้ว", saveError: "เกิดข้อผิดพลาด กรุณาลองอีกครั้ง", nameRequired: "ต้องระบุชื่อ", uploading: "กำลังอัปโหลด...", uploadError: "อัปโหลดรูปภาพไม่สำเร็จ", comingSoon: "เร็วๆ นี้", gateTitle: "เข้าสู่ระบบ", gateText: "เข้าสู่ระบบเพื่อเข้าถึงโปรไฟล์ของคุณ", gateBtn: "เข้าสู่ระบบ", avatarHint: "เปลี่ยนรูปภาพ" },
+            vi: { modalTitle: "Đăng nhập", tabProfil: "Hồ sơ", tabExpositions: "Triển lãm", tabProjets: "Dự án", nameLabel: "Tên", portfolioLabel: "Liên kết portfolio", bioLabel: "Mô tả", saveBtn: "Lưu", saved: "Đã lưu hồ sơ.", saveError: "Đã xảy ra lỗi, vui lòng thử lại.", nameRequired: "Tên là bắt buộc.", uploading: "Đang tải lên...", uploadError: "Tải ảnh lên thất bại.", comingSoon: "Sắp ra mắt.", gateTitle: "Đăng nhập", gateText: "Đăng nhập để truy cập hồ sơ của bạn.", gateBtn: "Đăng nhập", avatarHint: "Đổi ảnh" }
         };
 
-        // Connexion, thème et menu utilisateur : voir js/noct-shared.js
         function changeLanguage(lang) {
             if (!translations[lang]) return;
             currentLang = lang;
@@ -344,8 +346,22 @@
 
             const t = translations[lang];
             document.getElementById('modal-login-title').textContent = t.modalTitle;
-
-            // Page en attente de contenu (maquette à venir) : pas de bloc de contenu à traduire pour l'instant
+            document.getElementById('tab-label-profil').textContent = t.tabProfil;
+            document.getElementById('tab-label-expositions').textContent = t.tabExpositions;
+            document.getElementById('tab-label-projets').textContent = t.tabProjets;
+            document.getElementById('pane-title-profil').textContent = t.tabProfil;
+            document.getElementById('pane-title-expositions').textContent = t.tabExpositions;
+            document.getElementById('pane-title-projets').textContent = t.tabProjets;
+            document.getElementById('label-name').textContent = t.nameLabel;
+            document.getElementById('label-portfolio').textContent = t.portfolioLabel;
+            document.getElementById('label-bio').textContent = t.bioLabel;
+            document.getElementById('save-btn').textContent = t.saveBtn;
+            document.getElementById('avatar-hint').textContent = t.avatarHint;
+            document.getElementById('coming-soon-expositions').textContent = t.comingSoon;
+            document.getElementById('coming-soon-projets').textContent = t.comingSoon;
+            document.getElementById('gate-title').textContent = t.gateTitle;
+            document.getElementById('gate-text').textContent = t.gateText;
+            document.getElementById('gate-btn').textContent = t.gateBtn;
 
             checkLoginStatus();
         }
@@ -362,10 +378,118 @@
             }
         }
 
+        function switchHubTab(tabName) {
+            document.querySelectorAll('.hub-tab').forEach(el => el.classList.toggle('active', el.dataset.tab === tabName));
+            document.querySelectorAll('.hub-pane').forEach(el => el.classList.toggle('active', el.id === 'tab-' + tabName));
+        }
+
+        async function noctInitProfileHub() {
+            const key = noctCurrentUserKey();
+            const gate = document.getElementById('hub-gate');
+            const hub = document.getElementById('hub-layout');
+
+            if (!key) {
+                gate.style.display = 'flex';
+                hub.style.display = 'none';
+                return;
+            }
+            gate.style.display = 'none';
+            hub.style.display = 'flex';
+
+            const currentUser = JSON.parse(localStorage.getItem('noct_user'));
+            document.getElementById('profil-name-input').value = currentUser.name || '';
+            profileAvatarUrl = currentUser.avatar || 'img/avatar_default.svg';
+            document.getElementById('profil-avatar-img').src = profileAvatarUrl;
+
+            if (!window.noctFirebaseConfigured) return;
+            await window.noctAuthReady;
+            const { doc, getDoc } = window.noctFirestoreFns;
+            try {
+                const snap = await getDoc(doc(window.noctDb, 'profiles', key));
+                if (snap.exists()) {
+                    const data = snap.data();
+                    if (data.name) document.getElementById('profil-name-input').value = data.name;
+                    if (data.portfolio) document.getElementById('profil-portfolio-input').value = data.portfolio;
+                    if (data.bio) document.getElementById('profil-bio-input').value = data.bio;
+                    if (data.avatar) {
+                        profileAvatarUrl = data.avatar;
+                        document.getElementById('profil-avatar-img').src = profileAvatarUrl;
+                    }
+                }
+            } catch (err) {
+                console.error('Lecture du profil impossible :', err);
+            }
+        }
+        window.noctOnLoginChange = noctInitProfileHub;
+
+        async function handleAvatarUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const statusEl = document.getElementById('hub-save-status');
+            statusEl.textContent = translations[currentLang].uploading;
+
+            const formData = new FormData();
+            formData.append('file', file);
+            formData.append('upload_preset', NOCT_CLOUDINARY_PRESET);
+
+            try {
+                const res = await fetch(`https://api.cloudinary.com/v1_1/${NOCT_CLOUDINARY_CLOUD}/image/upload`, {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await res.json();
+                if (!data.secure_url) throw new Error('Réponse Cloudinary invalide');
+                profileAvatarUrl = data.secure_url;
+                document.getElementById('profil-avatar-img').src = profileAvatarUrl;
+                statusEl.textContent = '';
+            } catch (err) {
+                console.error('Upload Cloudinary impossible :', err);
+                statusEl.textContent = translations[currentLang].uploadError;
+            }
+        }
+
+        async function saveProfile() {
+            const key = noctCurrentUserKey();
+            const statusEl = document.getElementById('hub-save-status');
+            if (!key) return;
+
+            const name = document.getElementById('profil-name-input').value.trim();
+            if (!name) {
+                statusEl.textContent = translations[currentLang].nameRequired;
+                return;
+            }
+            if (!window.noctFirebaseConfigured) {
+                statusEl.textContent = translations[currentLang].saveError;
+                return;
+            }
+
+            const portfolio = document.getElementById('profil-portfolio-input').value.trim();
+            const bio = document.getElementById('profil-bio-input').value.trim();
+            const { doc, setDoc } = window.noctFirestoreFns;
+
+            try {
+                await window.noctAuthReady;
+                await setDoc(doc(window.noctDb, 'profiles', key), {
+                    name, portfolio, bio, avatar: profileAvatarUrl || ''
+                });
+                statusEl.textContent = translations[currentLang].saved;
+
+                const currentUser = JSON.parse(localStorage.getItem('noct_user'));
+                currentUser.name = name;
+                if (profileAvatarUrl) currentUser.avatar = profileAvatarUrl;
+                localStorage.setItem('noct_user', JSON.stringify(currentUser));
+                checkLoginStatus();
+            } catch (err) {
+                console.error('Sauvegarde du profil impossible :', err);
+                statusEl.textContent = translations[currentLang].saveError;
+            }
+        }
+
         window.addEventListener('load', () => {
             applyPersistentTheme();
             initLanguage();
             checkLoginStatus();
+            noctInitProfileHub();
         });
     </script>
 </body>
