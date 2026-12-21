@@ -32,12 +32,16 @@
         .header-left-group { display: flex; align-items: center; gap: 30px; }
         .header-right-group { display: flex; gap: 40px; }
 
-        .search-mini-wrapper { position: relative; display: flex; align-items: center; cursor: pointer; }
-        .search-mini-icon { position: absolute; left: 16px; width: 17px; opacity: 0.8; pointer-events: none; }
-        .search-mini-bar {
+        .search-mini-wrapper {
+            display: flex; align-items: center; gap: 10px; cursor: pointer;
             background: rgba(128, 128, 128, 0.12);
             border: 1px solid var(--accent-grey); border-radius: 22px;
-            padding: 10px 16px 10px 46px; width: 230px; color: var(--text-color); outline: none;
+            padding: 0 16px;
+        }
+        .search-mini-icon { width: 17px; flex-shrink: 0; opacity: 0.8; pointer-events: none; }
+        .search-mini-bar {
+            background: transparent; border: none; outline: none;
+            padding: 10px 0; width: 200px; min-width: 0; color: var(--text-color);
             font-size: 0.9rem;
             font-family: 'LouisGeorgeCafe', sans-serif; cursor: pointer;
         }
@@ -306,8 +310,9 @@
             .header-right-group { gap: 16px; }
             .icon-header { width: 18px !important; }
 
-            .search-mini-bar { width: 130px; font-size: 0.75rem; padding: 7px 10px 7px 36px; }
-            .search-mini-icon { width: 13px; left: 10px; }
+            .search-mini-wrapper { gap: 7px; padding: 0 10px; }
+            .search-mini-bar { width: 110px; font-size: 0.75rem; padding: 7px 0; }
+            .search-mini-icon { width: 13px; }
 
             .content { margin-top: -40px; padding: 0 20px; box-sizing: border-box; }
             #main-logo { width: 160px; }
